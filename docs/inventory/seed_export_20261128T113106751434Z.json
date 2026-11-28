@@ -1,0 +1,101 @@
+{
+    "project": "ZebraMart",
+    "export_time_utc": "20261128T113106751434Z",
+    "status": "SUCCESS",
+    "expected_tables": 9,
+    "exported_tables": 9,
+    "expected_records": 45,
+    "exported_records": 45,
+    "tables": [
+        {
+            "schema": "MASTER_DATA",
+            "table": "FOOD_TYPE_MASTER",
+            "expected_records": 4,
+            "exported_records": 4,
+            "file": "archive\\seed_exports\\20261128T113106751434Z\\01_master_data__food_type_master_seed.sql",
+            "size_bytes": 1466,
+            "sha256": "d6e3fa0c72ff7f8af4ab7f38c23c677cb7eda03bf8204bff44ebfdbe53362f41",
+            "status": "EXPORTED"
+        },
+        {
+            "schema": "MASTER_DATA",
+            "table": "FOOD_TYPE_MAPPING",
+            "expected_records": 6,
+            "exported_records": 6,
+            "file": "archive\\seed_exports\\20261128T113106751434Z\\02_master_data__food_type_mapping_seed.sql",
+            "size_bytes": 1928,
+            "sha256": "b482d146e2ee4cc1a321574b115d6274f261473b953f18dff0750ba5c811fe12",
+            "status": "EXPORTED"
+        },
+        {
+            "schema": "MASTER_DATA",
+            "table": "STATUS_MASTER",
+            "expected_records": 6,
+            "exported_records": 6,
+            "file": "archive\\seed_exports\\20261128T113106751434Z\\03_master_data__status_master_seed.sql",
+            "size_bytes": 2132,
+            "sha256": "027841154e6f6c6476d67beae46d9ac19df41454f2d400c8143f36fd9b86cc48",
+            "status": "EXPORTED"
+        },
+        {
+            "schema": "MASTER_DATA",
+            "table": "CURRENCY_MASTER",
+            "expected_records": 1,
+            "exported_records": 1,
+            "file": "archive\\seed_exports\\20261128T113106751434Z\\04_master_data__currency_master_seed.sql",
+            "size_bytes": 826,
+            "sha256": "1e6da32b78c614ae4affcefa6d52cbf0728ababe37c409c323085188f101ff86",
+            "status": "EXPORTED"
+        },
+        {
+            "schema": "CONTROL",
+            "table": "SOURCE_PROCESSING_POLICY",
+            "expected_records": 5,
+            "exported_records": 5,
+            "file": "archive\\seed_exports\\20261128T113106751434Z\\05_control__source_processing_policy_seed.sql",
+            "size_bytes": 2580,
+            "sha256": "e1c728059f9d38ee3f5044ca2e177755c2df06a273a74aa959cad99e3c7de40f",
+            "status": "EXPORTED"
+        },
+        {
+            "schema": "CONTROL",
+            "table": "SOURCE_INGESTION_CONFIG",
+            "expected_records": 5,
+            "exported_records": 5,
+            "file": "archive\\seed_exports\\20261128T113106751434Z\\06_control__source_ingestion_config_seed.sql",
+            "size_bytes": 4962,
+            "sha256": "028bd7f25a2b4d3010eb4d7107fad17f7869a546ba4d62191a36da1190905a10",
+            "status": "EXPORTED"
+        },
+        {
+            "schema": "CONTROL",
+            "table": "PIPELINE_ORCHESTRATION_POLICY",
+            "expected_records": 5,
+            "exported_records": 5,
+            "file": "archive\\seed_exports\\20261128T113106751434Z\\07_control__pipeline_orchestration_policy_seed.sql",
+            "size_bytes": 1845,
+            "sha256": "0ecdef9db5bf65b9854ced81eed9e6581e6f8cb5082939a4abb6b24d58d0b10b",
+            "status": "EXPORTED"
+        },
+        {
+            "schema": "CONTROL",
+            "table": "PIPELINE_ENTITY_DEPENDENCY",
+            "expected_records": 3,
+            "exported_records": 3,
+            "file": "archive\\seed_exports\\20261128T113106751434Z\\08_control__pipeline_entity_dependency_seed.sql",
+            "size_bytes": 1327,
+            "sha256": "2dd840abcaaf06a6bfd9a32d5b86484958a590dc42da72070f92d8679f2f20ad",
+            "status": "EXPORTED"
+        },
+        {
+            "schema": "CONTROL",
+            "table": "SNOWPIPE_INGESTION_CONFIG",
+            "expected_records": 10,
+            "exported_records": 10,
+            "file": "archive\\seed_exports\\20261128T113106751434Z\\09_control__snowpipe_ingestion_config_seed.sql",
+            "size_bytes": 5340,
+            "sha256": "cee7f55cf9a8cedba1135be8ca69329b8ad6922a7dc62847b7b3f2b7704c844a",
+            "status": "EXPORTED"
+        }
+    ]
+}

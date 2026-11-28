@@ -1,0 +1,44 @@
+project: ZebraMart
+
+network:
+  vpc_required: true
+
+  database_subnets:
+    private_only: true
+    minimum_availability_zones: 2
+
+  database_access:
+    publicly_accessible: false
+    protocol: tcp
+    port: 5432
+    allowed_source: etl_security_group
+
+  developer_access:
+    direct_public_access: false
+    approved_private_access_required: true
+
+  etl_outbound_access:
+    postgres_port: 5432
+    https_port: 443
+    s3_access_required: true
+    secrets_manager_access_required: true
+    snowflake_access_required: true
+
+security:
+  encryption_at_rest: true
+  encryption_in_transit: true
+  ssl_mode: verify-full
+
+  credentials:
+    store_in_source_code: false
+    store_in_git: false
+    secrets_manager_preferred: true
+
+  database_permissions:
+    application_superuser: false
+    etl_superuser: false
+    least_privilege_required: true
+
+deployment:
+  enabled: false
+  company_approval_required: true

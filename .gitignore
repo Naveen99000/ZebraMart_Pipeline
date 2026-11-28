@@ -1,0 +1,33 @@
+# Environment variables
+.env
+.env.*
+!.env.example
+!.env.aws.example
+
+# Credentials and certificates
+*.p8
+*.pem
+*.key
+*.pub
+.aws/
+
+# Actual AWS configurations
+aws/config/aws_config.yaml
+aws/rds/config/rds_config.yaml
+
+# Python environments
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Generated files
+logs/
+manifests/
+*.log
+data/
+archive/
+
+# Development environment
+.vscode/
+.ipynb_checkpoints/

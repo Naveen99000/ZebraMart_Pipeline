@@ -1,0 +1,126 @@
+-- Project: ZebraMart
+-- Channel: AWS_S3
+-- Execute only after AWS Snowpipes are deployed.
+
+USE ROLE ACCOUNTADMIN;
+USE DATABASE ZEBRA_DB;
+USE SCHEMA RAW;
+
+
+-- 1. Retrieve notification channel ARNs.
+
+SHOW PIPES LIKE '%_S3_SNOWPIPE'
+IN SCHEMA ZEBRA_DB.RAW;
+
+SELECT
+    "name" AS PIPE_NAME,
+    "notification_channel" AS SQS_ARN,
+    "definition" AS PIPE_DEFINITION
+FROM TABLE(RESULT_SCAN(LAST_QUERY_ID()))
+ORDER BY PIPE_NAME;
+
+
+-- 2. Check external stage accessibility.
+
+LIST @ZEBRA_DB.RAW.ZEBRAMART_S3_STAGE;
+
+
+-- 3. Check Snowpipe execution status.
+
+SELECT
+    'CUSTOMERS' AS ENTITY,
+    PARSE_JSON(
+        SYSTEM$PIPE_STATUS(
+            'ZEBRA_DB.RAW.CUSTOMERS_S3_SNOWPIPE'
+        )
+    ) AS PIPE_STATUS
+
+UNION ALL
+
+SELECT
+    'RESTAURANTS',
+    PARSE_JSON(
+        SYSTEM$PIPE_STATUS(
+            'ZEBRA_DB.RAW.RESTAURANTS_S3_SNOWPIPE'
+        )
+    )
+
+UNION ALL
+
+SELECT
+    'FOOD_CATEGORIES',
+    PARSE_JSON(
+        SYSTEM$PIPE_STATUS(
+            'ZEBRA_DB.RAW.FOOD_CATEGORIES_S3_SNOWPIPE'
+        )
+    )
+
+UNION ALL
+
+SELECT
+    'MENU_ITEMS',
+    PARSE_JSON(
+        SYSTEM$PIPE_STATUS(
+            'ZEBRA_DB.RAW.MENU_ITEMS_S3_SNOWPIPE'
+        )
+    )
+
+UNION ALL
+
+SELECT
+    'MENU_ITEM_PRICES',
+    PARSE_JSON(
+        SYSTEM$PIPE_STATUS(
+            'ZEBRA_DB.RAW.MENU_ITEM_PRICES_S3_SNOWPIPE'
+        )
+    );
+
+
+-- 4. Verify landing record counts.
+
+SELECT
+    'CUSTOMERS' AS ENTITY,
+    COUNT(*) AS LANDED_RECORDS
+FROM RAW.CUSTOMERS_S3_LANDING
+
+UNION ALL
+
+SELECT
+    'RESTAURANTS',
+    COUNT(*)
+FROM RAW.RESTAURANTS_S3_LANDING
+
+UNION ALL
+
+SELECT
+    'FOOD_CATEGORIES',
+    COUNT(*)
+FROM RAW.FOOD_CATEGORIES_S3_LANDING
+
+UNION ALL
+
+SELECT
+    'MENU_ITEMS',
+    COUNT(*)
+FROM RAW.MENU_ITEMS_S3_LANDING
+
+UNION ALL
+
+SELECT
+    'MENU_ITEM_PRICES',
+    COUNT(*)
+FROM RAW.MENU_ITEM_PRICES_S3_LANDING;
+
+
+-- 5. Inspect customer file load history.
+
+SELECT *
+FROM TABLE(
+    ZEBRA_DB.INFORMATION_SCHEMA.COPY_HISTORY(
+        TABLE_NAME =>
+            'ZEBRA_DB.RAW.CUSTOMERS_S3_LANDING',
+        START_TIME =>
+            DATEADD('HOUR', -24, CURRENT_TIMESTAMP())
+    )
+)
+ORDER BY LAST_LOAD_TIME DESC;

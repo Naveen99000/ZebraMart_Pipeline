@@ -1,0 +1,21 @@
+-- Project: ZebraMart
+-- Object: "ZEBRA_DB"."STAGING"."MENU_ITEMS_ACTIVE_VW"
+-- Type: VIEW
+-- Reference DDL: review before deployment
+
+create or replace view ZEBRA_DB.STAGING.MENU_ITEMS_ACTIVE_VW(
+	MENU_ITEM_ID,
+	RESTAURANT_ID,
+	CATEGORY_ID,
+	ITEM_NAME,
+	FOOD_TYPE,
+	ITEM_STATUS
+) as
+SELECT
+    MENU_ITEM_ID,
+    RESTAURANT_ID,
+    CATEGORY_ID,
+    ITEM_NAME,
+    FOOD_TYPE,
+    ITEM_STATUS
+FROM STAGING.MENU_ITEMS_STG_V2;

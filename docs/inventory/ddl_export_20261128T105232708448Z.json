@@ -1,0 +1,98 @@
+{
+    "project": "ZebraMart",
+    "database": "ZEBRA_DB",
+    "warehouse": "ZEBRA_WH",
+    "export_time_utc": "20261128T105232708448Z",
+    "status": "SUCCESS",
+    "total_exported_files": 11,
+    "exports": [
+        {
+            "object_type": "DATABASE",
+            "object_name": "ZEBRA_DB",
+            "file": "archive\\snowflake_ddl\\20261128T105232708448Z\\01_ZEBRA_DB_FULL_DDL.sql",
+            "size_bytes": 367341,
+            "sha256": "73d9cb2ab467d16e110143d016478dcecae7a78da8faa8656d59803064486361",
+            "status": "EXPORTED"
+        },
+        {
+            "object_type": "WAREHOUSE",
+            "object_name": "ZEBRA_WH",
+            "file": "archive\\snowflake_ddl\\20261128T105232708448Z\\02_ZEBRA_WH_DDL.sql",
+            "size_bytes": 595,
+            "sha256": "1a15fe552f032aa79629da1f32aefa3e5c102b50c3b474879960643c20c8b040",
+            "status": "EXPORTED"
+        },
+        {
+            "object_type": "SCHEMA",
+            "object_name": "ZEBRA_DB.ANALYTICS",
+            "file": "archive\\snowflake_ddl\\20261128T105232708448Z\\03_ANALYTICS_DDL.sql",
+            "size_bytes": 1898,
+            "sha256": "e39e66a3e57b2f29eb3a78d4b832fbeaed1e09f841a8aca6e13bac927d1c755c",
+            "status": "EXPORTED"
+        },
+        {
+            "object_type": "SCHEMA",
+            "object_name": "ZEBRA_DB.CONTROL",
+            "file": "archive\\snowflake_ddl\\20261128T105232708448Z\\04_CONTROL_DDL.sql",
+            "size_bytes": 8114,
+            "sha256": "3e656d5cc6728eff9b144071e96a26891213d1f177fd3348b379c538b77e0fe5",
+            "status": "EXPORTED"
+        },
+        {
+            "object_type": "SCHEMA",
+            "object_name": "ZEBRA_DB.CURATED",
+            "file": "archive\\snowflake_ddl\\20261128T105232708448Z\\05_CURATED_DDL.sql",
+            "size_bytes": 22812,
+            "sha256": "595db41004c041134ab17c635d25d6bd73362739f113a940008ec4bf48d64bd8",
+            "status": "EXPORTED"
+        },
+        {
+            "object_type": "SCHEMA",
+            "object_name": "ZEBRA_DB.DELTA_WORK",
+            "file": "archive\\snowflake_ddl\\20261128T105232708448Z\\06_DELTA_WORK_DDL.sql",
+            "size_bytes": 169826,
+            "sha256": "1425a05123a543ab824e1f7f79a73cd146a60bf40576a126fd3c8087f2c411da",
+            "status": "EXPORTED"
+        },
+        {
+            "object_type": "SCHEMA",
+            "object_name": "ZEBRA_DB.MASTER_DATA",
+            "file": "archive\\snowflake_ddl\\20261128T105232708448Z\\07_MASTER_DATA_DDL.sql",
+            "size_bytes": 1667,
+            "sha256": "2bac64108b67f5487d8e6f0cf18c39c8af19c219c8d8a14747bb3fc6d2d49a94",
+            "status": "EXPORTED"
+        },
+        {
+            "object_type": "SCHEMA",
+            "object_name": "ZEBRA_DB.ORCHESTRATION",
+            "file": "archive\\snowflake_ddl\\20261128T105232708448Z\\08_ORCHESTRATION_DDL.sql",
+            "size_bytes": 17437,
+            "sha256": "5b486c9571fc8cab88bda9015efe2ac8d375222caab770c0bb11d1449e440ebe",
+            "status": "EXPORTED"
+        },
+        {
+            "object_type": "SCHEMA",
+            "object_name": "ZEBRA_DB.PUBLIC",
+            "file": "archive\\snowflake_ddl\\20261128T105232708448Z\\09_PUBLIC_DDL.sql",
+            "size_bytes": 212,
+            "sha256": "b9b66d03359b7af98e0331ff724bc5793dd12593f8262fe2175665315a5ea2aa",
+            "status": "EXPORTED"
+        },
+        {
+            "object_type": "SCHEMA",
+            "object_name": "ZEBRA_DB.RAW",
+            "file": "archive\\snowflake_ddl\\20261128T105232708448Z\\10_RAW_DDL.sql",
+            "size_bytes": 118871,
+            "sha256": "276e29959cf3dea758fceae674bf62e2f88498c03a3b33368733cd9c086d49be",
+            "status": "EXPORTED"
+        },
+        {
+            "object_type": "SCHEMA",
+            "object_name": "ZEBRA_DB.STAGING",
+            "file": "archive\\snowflake_ddl\\20261128T105232708448Z\\11_STAGING_DDL.sql",
+            "size_bytes": 27838,
+            "sha256": "6409b57137baceee8444c311dbcf21618f247607f122c18e27ef1d18d053b5a4",
+            "status": "EXPORTED"
+        }
+    ]
+}

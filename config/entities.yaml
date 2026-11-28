@@ -1,0 +1,86 @@
+
+project: ZebraMart
+version: "1.0"
+
+entities:
+
+  CUSTOMERS:
+    priority: 10
+    business_key: CUSTOMER_ID
+    stage_directory: customers_delta
+    pipe: CUSTOMERS_SNOWPIPE
+    landing_table: CUSTOMERS_SNOWPIPE_LANDING
+    columns:
+      - CUSTOMER_ID
+      - FIRST_NAME
+      - LAST_NAME
+      - EMAIL
+      - MOBILE
+      - CITY
+      - SOURCE_VERSION
+    dependencies: []
+
+  RESTAURANTS:
+    priority: 20
+    business_key: RESTAURANT_ID
+    stage_directory: restaurants_delta
+    pipe: RESTAURANTS_SNOWPIPE
+    landing_table: RESTAURANTS_SNOWPIPE_LANDING
+    columns:
+      - RESTAURANT_ID
+      - RESTAURANT_NAME
+      - OWNER_NAME
+      - EMAIL
+      - CITY
+      - RESTAURANT_STATUS
+      - SOURCE_VERSION
+    dependencies: []
+
+  FOOD_CATEGORIES:
+    priority: 30
+    business_key: CATEGORY_ID
+    stage_directory: food_categories_delta
+    pipe: FOOD_CATEGORIES_SNOWPIPE
+    landing_table: FOOD_CATEGORIES_SNOWPIPE_LANDING
+    columns:
+      - CATEGORY_ID
+      - CATEGORY_NAME
+      - CATEGORY_DESCRIPTION
+      - CATEGORY_STATUS
+      - SOURCE_VERSION
+    dependencies: []
+
+  MENU_ITEMS:
+    priority: 40
+    business_key: MENU_ITEM_ID
+    stage_directory: menu_items_delta
+    pipe: MENU_ITEMS_SNOWPIPE
+    landing_table: MENU_ITEMS_SNOWPIPE_LANDING
+    columns:
+      - MENU_ITEM_ID
+      - RESTAURANT_ID
+      - CATEGORY_ID
+      - ITEM_NAME
+      - FOOD_TYPE
+      - ITEM_STATUS
+      - SOURCE_VERSION
+    dependencies:
+      - RESTAURANTS
+      - FOOD_CATEGORIES
+
+  MENU_ITEM_PRICES:
+    priority: 50
+    business_key: PRICE_ID
+    stage_directory: menu_item_prices_delta
+    pipe: MENU_ITEM_PRICES_SNOWPIPE
+    landing_table: MENU_ITEM_PRICES_SNOWPIPE_LANDING
+    columns:
+      - PRICE_ID
+      - MENU_ITEM_ID
+      - PRICE_AMOUNT
+      - CURRENCY_CODE
+      - EFFECTIVE_FROM
+      - IS_CURRENT
+      - SOURCE_VERSION
+    dependencies:
+      - MENU_ITEMS

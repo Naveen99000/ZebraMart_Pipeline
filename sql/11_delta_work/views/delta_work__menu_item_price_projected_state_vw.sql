@@ -1,0 +1,108 @@
+-- Project: ZebraMart
+-- Object: "ZEBRA_DB"."DELTA_WORK"."MENU_ITEM_PRICE_PROJECTED_STATE_VW"
+-- Type: VIEW
+-- Reference DDL: review before deployment
+
+create or replace view ZEBRA_DB.DELTA_WORK.MENU_ITEM_PRICE_PROJECTED_STATE_VW(
+	BATCH_ID,
+	PRICE_ID,
+	MENU_ITEM_ID,
+	PRICE_AMOUNT,
+	CURRENCY_CODE,
+	EFFECTIVE_FROM,
+	IS_CURRENT,
+	RECORD_ORIGIN
+) as
+
+WITH ACTIONS AS (
+
+    SELECT *
+
+    FROM
+        ZEBRA_DB.DELTA_WORK.MENU_ITEM_PRICE_DELTA_ACTION_VW
+
+),
+
+BATCHES AS (
+
+    SELECT DISTINCT BATCH_ID
+
+    FROM ACTIONS
+
+),
+
+RETAINED_PRICES AS (
+
+    SELECT
+
+        B.BATCH_ID,
+
+        P.PRICE_ID,
+        P.MENU_ITEM_ID,
+        P.PRICE_AMOUNT,
+        P.CURRENCY_CODE,
+        P.EFFECTIVE_FROM,
+        P.IS_CURRENT,
+
+        'RETAINED' AS RECORD_ORIGIN
+
+    FROM BATCHES B
+
+    CROSS JOIN ZEBRA_DB.CURATED.MENU_ITEM_PRICES P
+
+    WHERE P.IS_VALID = TRUE
+
+      AND NOT EXISTS (
+
+          SELECT 1
+
+          FROM ACTIONS A
+
+          WHERE A.BATCH_ID = B.BATCH_ID
+
+            AND A.PRICE_ID = P.PRICE_ID
+
+            AND A.PROCESSING_ACTION IN (
+
+                'UPDATE_EXISTING',
+                'REACTIVATE',
+                'SOFT_INVALIDATE'
+
+            )
+
+      )
+
+),
+
+INCOMING_PRICES AS (
+
+    SELECT
+
+        BATCH_ID,
+        PRICE_ID,
+        MENU_ITEM_ID,
+        PRICE_AMOUNT,
+        CURRENCY_CODE,
+        EFFECTIVE_FROM,
+        IS_CURRENT,
+
+        'INCOMING' AS RECORD_ORIGIN
+
+    FROM ACTIONS
+
+    WHERE PROCESSING_ACTION IN (
+
+        'INSERT_NEW',
+        'INSERT_CORRECTED',
+        'UPDATE_EXISTING',
+        'REACTIVATE'
+
+    )
+
+)
+
+SELECT * FROM RETAINED_PRICES
+
+UNION ALL
+
+SELECT * FROM INCOMING_PRICES;

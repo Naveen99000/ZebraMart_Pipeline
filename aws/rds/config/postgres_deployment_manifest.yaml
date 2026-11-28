@@ -1,0 +1,112 @@
+project: ZebraMart
+version: "1.0"
+
+deployment:
+  enabled: false
+  target: AWS_RDS
+  execution_mode: plan_only
+  company_approval_required: true
+  stop_on_error: true
+
+database:
+  maintenance_database: postgres
+  target_database: zebramart_db
+
+scripts:
+
+  - order: 1
+    name: create_roles
+    file: postgresql/ddl/01_roles.sql
+    database: postgres
+    phase: bootstrap
+    review_required: true
+
+  - order: 2
+    name: create_database
+    file: postgresql/ddl/02_database.sql
+    database: postgres
+    phase: bootstrap
+    review_required: true
+
+  - order: 3
+    name: create_schemas
+    file: postgresql/ddl/03_schemas.sql
+    database: zebramart_db
+    phase: infrastructure
+    review_required: true
+
+  - order: 4
+    name: create_business_tables
+    file: postgresql/ddl/04_business_tables.sql
+    database: zebramart_db
+    phase: source
+    review_required: true
+
+  - order: 5
+    name: create_source_versioning
+    file: postgresql/ddl/05_source_versioning.sql
+    database: zebramart_db
+    phase: source
+    review_required: true
+
+  - order: 6
+    name: create_cdc_tables
+    file: postgresql/ddl/06_cdc_tables.sql
+    database: zebramart_db
+    phase: cdc
+    review_required: true
+
+  - order: 7
+    name: create_cdc_triggers
+    file: postgresql/ddl/07_cdc_triggers.sql
+    database: zebramart_db
+    phase: cdc
+    review_required: true
+
+  - order: 8
+    name: create_extraction_control
+    file: postgresql/ddl/08_extraction_control.sql
+    database: zebramart_db
+    phase: control
+    review_required: true
+
+  - order: 9
+    name: create_extraction_views
+    file: postgresql/ddl/09_extraction_views.sql
+    database: zebramart_db
+    phase: control
+    review_required: true
+
+  - order: 10
+    name: configure_permissions
+    file: postgresql/ddl/10_permissions.sql
+    database: zebramart_db
+    phase: security
+    review_required: true
+
+  - order: 11
+    name: create_extraction_candidates
+    file: postgresql/ddl/11_extraction_candidates.sql
+    database: zebramart_db
+    phase: control
+    review_required: true
+
+  - order: 12
+    name: create_extraction_integrity
+    file: postgresql/ddl/12_extraction_integrity.sql
+    database: zebramart_db
+    phase: control
+    review_required: true
+
+seed_data:
+  enabled: false
+
+  files:
+    - postgresql/seed/01_initial_source_data.sql
+    - postgresql/seed/02_source_delta_data.sql
+
+verification:
+  connection_script:
+    aws/rds/scripts/verify_postgres_connection.py
+
+  pipeline_execution_enabled: false

@@ -1,0 +1,88 @@
+-- Project: ZebraMart
+-- Object: "ZEBRA_DB"."STAGING"."MENU_ITEMS_VALIDATION_V3_VW"
+-- Type: VIEW
+-- Reference DDL: review before deployment
+
+create or replace view ZEBRA_DB.STAGING.MENU_ITEMS_VALIDATION_V3_VW(
+	MENU_ITEM_ID,
+	RESTAURANT_ID,
+	CATEGORY_ID,
+	ITEM_NAME,
+	FOOD_TYPE,
+	ITEM_STATUS,
+	ID_OCCURRENCES,
+	RESTAURANT_FK_STATUS,
+	CATEGORY_FK_STATUS,
+	APPROVED_STATUS,
+	ALL_ERRORS,
+	DQ_STATUS
+) as
+
+WITH STATUS_CHECK AS (
+    SELECT
+        V.MENU_ITEM_ID,
+        V.RESTAURANT_ID,
+        V.CATEGORY_ID,
+        V.ITEM_NAME,
+        V.FOOD_TYPE,
+        V.ITEM_STATUS,
+        V.ID_OCCURRENCES,
+        V.RESTAURANT_FK_STATUS,
+        V.CATEGORY_FK_STATUS,
+
+        M.STATUS_CODE AS APPROVED_STATUS,
+
+        ARRAY_CONSTRUCT_COMPACT(
+            IFF(V.MENU_ITEM_ID IS NULL,
+                'MISSING_ITEM_ID', NULL),
+
+            IFF(V.ITEM_NAME IS NULL,
+                'MISSING_ITEM_NAME', NULL),
+
+            IFF(
+                F.FOOD_TYPE_CODE IS NULL,
+                'INVALID_FOOD_TYPE', NULL
+            ),
+
+            IFF(
+                M.STATUS_CODE IS NULL,
+                'INVALID_ITEM_STATUS', NULL
+            ),
+
+            IFF(V.ID_OCCURRENCES > 1,
+                'DUPLICATE_ITEM_ID', NULL),
+
+            IFF(V.RESTAURANT_FK_STATUS = 'NOT_IN_RAW',
+                'RESTAURANT_NOT_IN_RAW', NULL),
+
+            IFF(V.RESTAURANT_FK_STATUS = 'PARENT_QUARANTINED',
+                'RESTAURANT_QUARANTINED', NULL),
+
+            IFF(V.CATEGORY_FK_STATUS = 'NOT_IN_RAW',
+                'CATEGORY_NOT_IN_RAW', NULL),
+
+            IFF(V.CATEGORY_FK_STATUS = 'PARENT_QUARANTINED',
+                'CATEGORY_QUARANTINED', NULL)
+        ) AS ALL_ERRORS
+
+    FROM STAGING.MENU_ITEMS_VALIDATION_V2_VW V
+
+    LEFT JOIN MASTER_DATA.FOOD_TYPE_MASTER F
+        ON V.FOOD_TYPE = F.FOOD_TYPE_CODE
+        AND F.IS_ACTIVE = TRUE
+
+    LEFT JOIN MASTER_DATA.STATUS_MASTER M
+        ON M.ENTITY_TYPE = 'MENU_ITEMS'
+        AND V.ITEM_STATUS = M.STATUS_CODE
+        AND M.IS_ACTIVE = TRUE
+)
+
+SELECT
+    *,
+    CASE
+        WHEN ARRAY_SIZE(ALL_ERRORS) = 0
+            THEN 'PASS'
+        ELSE 'QUARANTINE'
+    END AS DQ_STATUS
+
+FROM STATUS_CHECK;

@@ -1,0 +1,11 @@
+-- Project: ZebraMart
+-- Object: "ZEBRA_DB"."RAW"."ZEBRA_CSV_FORMAT"
+-- Type: FILE_FORMAT
+-- Reference DDL: review before deployment
+
+CREATE OR REPLACE FILE FORMAT ZEBRA_DB.RAW.ZEBRA_CSV_FORMAT
+	SKIP_HEADER = 1
+	TRIM_SPACE = TRUE
+	FIELD_OPTIONALLY_ENCLOSED_BY = '\"'
+	NULL_IF = ('NULL', 'null', '')
+;

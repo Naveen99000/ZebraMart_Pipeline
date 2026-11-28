@@ -1,0 +1,119 @@
+-- Project: ZebraMart
+-- Object: "ZEBRA_DB"."STAGING"."MENU_ITEMS_VALIDATION_V2_VW"
+-- Type: VIEW
+-- Reference DDL: review before deployment
+
+create or replace view ZEBRA_DB.STAGING.MENU_ITEMS_VALIDATION_V2_VW(
+	MENU_ITEM_ID,
+	RESTAURANT_ID,
+	CATEGORY_ID,
+	ITEM_NAME,
+	FOOD_TYPE,
+	ITEM_STATUS,
+	ID_OCCURRENCES,
+	RESTAURANT_FK_STATUS,
+	CATEGORY_FK_STATUS,
+	ALL_ERRORS,
+	DQ_STATUS
+) as
+
+WITH CHECKS AS (
+    SELECT
+        M.*,
+
+        COUNT(*) OVER (
+            PARTITION BY M.MENU_ITEM_ID
+        ) AS ID_OCCURRENCES,
+
+        CASE
+            WHEN R.RESTAURANT_ID IS NOT NULL
+                THEN 'PARENT_VALID'
+            WHEN RR.RESTAURANT_ID IS NOT NULL
+                THEN 'PARENT_QUARANTINED'
+            ELSE 'NOT_IN_RAW'
+        END AS RESTAURANT_FK_STATUS,
+
+        CASE
+            WHEN C.CATEGORY_ID IS NOT NULL
+                THEN 'PARENT_VALID'
+            WHEN RC.CATEGORY_ID IS NOT NULL
+                THEN 'PARENT_QUARANTINED'
+            ELSE 'NOT_IN_RAW'
+        END AS CATEGORY_FK_STATUS
+
+    FROM STAGING.MENU_ITEMS_STG_V2 M
+
+    LEFT JOIN CURATED.RESTAURANTS R
+        ON M.RESTAURANT_ID = R.RESTAURANT_ID
+
+    LEFT JOIN (
+        SELECT DISTINCT TRIM(RESTAURANT_ID) AS RESTAURANT_ID
+        FROM RAW.RESTAURANTS_RAW
+    ) RR
+        ON M.RESTAURANT_ID = RR.RESTAURANT_ID
+
+    LEFT JOIN CURATED.FOOD_CATEGORIES C
+        ON M.CATEGORY_ID = C.CATEGORY_ID
+
+    LEFT JOIN (
+        SELECT DISTINCT TRIM(CATEGORY_ID) AS CATEGORY_ID
+        FROM RAW.FOOD_CATEGORIES_RAW
+    ) RC
+        ON M.CATEGORY_ID = RC.CATEGORY_ID
+),
+
+VALIDATION AS (
+    SELECT
+        *,
+
+        ARRAY_CONSTRUCT_COMPACT(
+            IFF(MENU_ITEM_ID IS NULL,
+                'MISSING_ITEM_ID', NULL),
+
+            IFF(ITEM_NAME IS NULL,
+                'MISSING_ITEM_NAME', NULL),
+
+            IFF(
+                FOOD_TYPE IS NULL
+                OR FOOD_TYPE NOT IN (
+                    SELECT FOOD_TYPE_CODE
+                    FROM MASTER_DATA.FOOD_TYPE_MASTER
+                    WHERE IS_ACTIVE = TRUE
+                ),
+                'INVALID_FOOD_TYPE', NULL
+            ),
+
+            IFF(
+                ITEM_STATUS IS NULL
+                OR ITEM_STATUS NOT IN ('ACTIVE', 'INACTIVE'),
+                'INVALID_ITEM_STATUS', NULL
+            ),
+
+            IFF(ID_OCCURRENCES > 1,
+                'DUPLICATE_ITEM_ID', NULL),
+
+            IFF(RESTAURANT_FK_STATUS = 'NOT_IN_RAW',
+                'RESTAURANT_NOT_IN_RAW', NULL),
+
+            IFF(RESTAURANT_FK_STATUS = 'PARENT_QUARANTINED',
+                'RESTAURANT_QUARANTINED', NULL),
+
+            IFF(CATEGORY_FK_STATUS = 'NOT_IN_RAW',
+                'CATEGORY_NOT_IN_RAW', NULL),
+
+            IFF(CATEGORY_FK_STATUS = 'PARENT_QUARANTINED',
+                'CATEGORY_QUARANTINED', NULL)
+        ) AS ALL_ERRORS
+
+    FROM CHECKS
+)
+
+SELECT
+    *,
+    CASE
+        WHEN ARRAY_SIZE(ALL_ERRORS) = 0
+            THEN 'PASS'
+        ELSE 'QUARANTINE'
+    END AS DQ_STATUS
+
+FROM VALIDATION;
