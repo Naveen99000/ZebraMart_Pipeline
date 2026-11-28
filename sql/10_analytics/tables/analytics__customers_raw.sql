@@ -1,0 +1,14 @@
+-- Project: ZebraMart
+-- Object: "ZEBRA_DB"."ANALYTICS"."CUSTOMERS_RAW"
+-- Type: TABLE
+-- Reference DDL: review before deployment
+
+create or replace TABLE ZEBRA_DB.ANALYTICS.CUSTOMERS_RAW (
+	CUSTOMER_ID VARCHAR(20) NOT NULL,
+	FIRST_NAME VARCHAR(100),
+	LAST_NAME VARCHAR(100),
+	EMAIL VARCHAR(150),
+	MOBILE VARCHAR(20),
+	CITY VARCHAR(100),
+	primary key (CUSTOMER_ID)
+);

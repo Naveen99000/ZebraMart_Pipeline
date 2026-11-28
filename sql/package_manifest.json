@@ -1,0 +1,1385 @@
+{
+    "project": "ZebraMart",
+    "created_at_utc": "2026-11-28T11:37:56.010220+00:00",
+    "status": "PACKAGED_NOT_DEPLOYMENT_TESTED",
+    "total_files": 196,
+    "counts_by_category": {
+        "OBJECT_DDL": 185,
+        "SEED_DATA": 9,
+        "INFRASTRUCTURE": 2
+    },
+    "files": [
+        {
+            "file": "sql/10_analytics/tables/analytics__customers_raw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "f67337e58b461e651ee596f52cbba1e1b5eb8455a7ca22f3e6382b7e834f09bc",
+            "size_bytes": 382
+        },
+        {
+            "file": "sql/10_analytics/tables/analytics__food_categories_raw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "26490ff07dba058bc4c900b26ee5447bffab462c5bee85c9e9db52c7f4bad0f2",
+            "size_bytes": 374
+        },
+        {
+            "file": "sql/10_analytics/tables/analytics__menu_items_raw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "bc878b387842594d2a7864f5ce3d47d6d5af72f3e96d1f28412a47b26eef34d7",
+            "size_bytes": 652
+        },
+        {
+            "file": "sql/10_analytics/tables/analytics__menu_item_prices_raw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "bfdb51bbeb457bcd5c7a053c11f9d1a481480a3081f8a1d0ccf9367f81534e92",
+            "size_bytes": 525
+        },
+        {
+            "file": "sql/10_analytics/tables/analytics__restaurants_raw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "6c3b3f28fe381a638ef2e801b5327efe01af60b0334498216700a10180b09ca4",
+            "size_bytes": 407
+        },
+        {
+            "file": "sql/02_control/functions/control__check_file_ingestion__20fba3c02e46.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "FUNCTION",
+            "sha256": "46d26626ba14a7a35120eecce03b088d457a75ae14cc6b4546339bfea94ad917",
+            "size_bytes": 2044
+        },
+        {
+            "file": "sql/02_control/tables/control__batch_ingestion_control.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "d0611f03346f19c15872b54d3b3f223d097dffbf66936de3487b5503885fcb2d",
+            "size_bytes": 913
+        },
+        {
+            "file": "sql/02_control/tables/control__file_ingestion_registry.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "3c0179d4ece326dc92b4b851335e4f82a1ec2303a3d180a41845a76c2b0a56d8",
+            "size_bytes": 744
+        },
+        {
+            "file": "sql/02_control/tables/control__file_retry_authorization.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "098623be23a992770046ac5c84cccdee89c92d156ce0187fa742071cb3158419",
+            "size_bytes": 721
+        },
+        {
+            "file": "sql/02_control/tables/control__pipeline_batch_audit.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "1619454b414743df94933e146cd9652facc078cd735321f362a56491cfcf7b24",
+            "size_bytes": 1149
+        },
+        {
+            "file": "sql/02_control/tables/control__pipeline_entity_dependency.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "91beaec686795245a38d1f19f488e68b6c6fbd1e81b938edcf1c25d0ccbff197",
+            "size_bytes": 588
+        },
+        {
+            "file": "sql/02_control/tables/control__pipeline_orchestration_policy.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "212ffcd079a664de5703371d808cb5d480653889a5a383b04b638ebe945e383b",
+            "size_bytes": 589
+        },
+        {
+            "file": "sql/02_control/tables/control__snowpipe_ingestion_config.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "9dae908ae284be32ec2dc5d554e3b554360f9e7fc798ef2138ab77b9b90465b0",
+            "size_bytes": 744
+        },
+        {
+            "file": "sql/02_control/tables/control__source_ingestion_config.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "23efce55f1290a51945e6573edcded6b0ed80eb2452064566ea79b1df1439da0",
+            "size_bytes": 842
+        },
+        {
+            "file": "sql/02_control/tables/control__source_processing_policy.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "a33cc8345366e8489801ee46756a0db1db9ec85539315919286c90212d06a8cb",
+            "size_bytes": 620
+        },
+        {
+            "file": "sql/02_control/tables/control__source_record_tracking.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "a3ef9799e11ebc36bb07e5db00f1c51f4e93792a9c275e115c64faadc34dacc0",
+            "size_bytes": 573
+        },
+        {
+            "file": "sql/07_scd2/functions/curated__customer_history_as_of__1d6e486b89db.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "FUNCTION",
+            "sha256": "b14277ca65e53a44fd1cd9396bfbde42571633dcf4658d2e5ab7ef379def70f0",
+            "size_bytes": 976
+        },
+        {
+            "file": "sql/07_scd2/functions/curated__customer_history_hash__6b1d6bfff73e.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "FUNCTION",
+            "sha256": "67cc3720c97446d430d9bc1f198ab743d9ba0ea100947c6b3f9a8cddfede85e9",
+            "size_bytes": 738
+        },
+        {
+            "file": "sql/06_curated/procedures/curated__sync_customers__2e38e77b22c3.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "PROCEDURE",
+            "sha256": "9d456316860d201cd9f10ac8aea95587895ecd54a42468e5a26a4ae14dc0ecd7",
+            "size_bytes": 2234
+        },
+        {
+            "file": "sql/07_scd2/sequences/curated__customer_history_sk_seq.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "SEQUENCE",
+            "sha256": "d98f85e7546435d47b39e4c49ae9f1969f209afdc2f674939e019af22eb1817c",
+            "size_bytes": 253
+        },
+        {
+            "file": "sql/06_curated/tables/curated__customers.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "417552cd6ef0a14a25e3afbad2a8899256affa29ed64eee9d2d1837353c5cb1a",
+            "size_bytes": 635
+        },
+        {
+            "file": "sql/07_scd2/tables/curated__dim_customer_history.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "98ba7a6fdcda575967c0e4c2ba79467c775a394aefa467f37cec2968172473f1",
+            "size_bytes": 972
+        },
+        {
+            "file": "sql/06_curated/tables/curated__food_categories.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "c438a85b74580bd6fd1c7bd8eda0cbedb66c5c2373c3f8e67217cc22985a2532",
+            "size_bytes": 651
+        },
+        {
+            "file": "sql/06_curated/tables/curated__menu_items.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "11d49f0d04097bbe8cf6d784dbff9d49a94921c5b6000f7c2f86fbb353baf9db",
+            "size_bytes": 947
+        },
+        {
+            "file": "sql/06_curated/tables/curated__menu_item_prices.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "8c1912061d881717e501c5ebd393f749ebab81f7a2d683a2feb65ba129bb2b01",
+            "size_bytes": 828
+        },
+        {
+            "file": "sql/06_curated/tables/curated__restaurants.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "614c445526999f44b9aaa4ff6e4e5c0df06ce00bf98b193619e0a78989ff866c",
+            "size_bytes": 662
+        },
+        {
+            "file": "sql/06_curated/views/curated__customers_valid_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "aadeab130ec998b0f8d99ae7cf220de945c8d08579ea94775c2d793a78993dbe",
+            "size_bytes": 494
+        },
+        {
+            "file": "sql/07_scd2/views/curated__customer_history_change_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "dd38699a472f2245957572b80b8397544a1af06b19b98de27303f5b3e415762a",
+            "size_bytes": 1972
+        },
+        {
+            "file": "sql/07_scd2/views/curated__customer_history_current_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "7027026dfe80bbb1a68679224a775730b51757f23ccc8a8e1719511094a81eb1",
+            "size_bytes": 665
+        },
+        {
+            "file": "sql/07_scd2/views/curated__customer_history_expired_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "ef7a6b6db17b112b33b3871ea8ca1f226d9a4a20317087d6c9a0c3aa34b892b9",
+            "size_bytes": 701
+        },
+        {
+            "file": "sql/07_scd2/views/curated__customer_history_timeline_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "e5d316fc5130f53851519f888d3fbd277f2d5d448b6743c219fcb8bac5b74ba0",
+            "size_bytes": 1407
+        },
+        {
+            "file": "sql/06_curated/views/curated__food_categories_available_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "1876c717bc922d594260b958ecc54557540d5efe5df47a6a80503b39fe89401f",
+            "size_bytes": 426
+        },
+        {
+            "file": "sql/06_curated/views/curated__food_categories_valid_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "74aaf1a091ac28c796abf0b1e1f350ebe08189f57ee17374c679c32d722f0a5c",
+            "size_bytes": 518
+        },
+        {
+            "file": "sql/06_curated/views/curated__menu_items_available_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "93d78d10ffa2d7d5f647192b2e9186f1d07c7841aad41c623c89e1120391315c",
+            "size_bytes": 570
+        },
+        {
+            "file": "sql/06_curated/views/curated__menu_items_valid_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "d21bba94c6330da05621505efafbebcfaf5d4d9c3aad0364a321af0c1bc2f66c",
+            "size_bytes": 537
+        },
+        {
+            "file": "sql/06_curated/views/curated__menu_item_availability_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "313276f8ec975a0bbe559adce0caafbe562153ba6d6b3480ee471552897384ba",
+            "size_bytes": 1837
+        },
+        {
+            "file": "sql/06_curated/views/curated__menu_item_category_dependency_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "76a5d34b25ac0c0691d544e25d4ca94a301bc18368664874ea4a3b065e4eee52",
+            "size_bytes": 1107
+        },
+        {
+            "file": "sql/06_curated/views/curated__menu_item_prices_available_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "b0a5d604950c146ae1178ff14106ba7d2f21f42ce3b19492093d2d7e7825cfe3",
+            "size_bytes": 857
+        },
+        {
+            "file": "sql/06_curated/views/curated__menu_item_prices_current_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "9ee4e5dc7cf35867cd150659f8999f2bb439a2e607936ad2d2b94ba00c005e92",
+            "size_bytes": 432
+        },
+        {
+            "file": "sql/06_curated/views/curated__menu_item_prices_effective_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "f5c4cef2b431e5641e05467a2fdbb47eb9c0e93042d4b9c45e205ba93b5e58a6",
+            "size_bytes": 777
+        },
+        {
+            "file": "sql/06_curated/views/curated__menu_item_prices_history_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "8fbcc6bc339a205da5f0710ac4000b15bf49caa08abe9457b3f7efac8d08ffaa",
+            "size_bytes": 433
+        },
+        {
+            "file": "sql/06_curated/views/curated__menu_item_prices_valid_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "aac8a2e79fdab7b4e29b2f98ffcf0da86ecb0afa2bdddf5a8590ee035dc3d7de",
+            "size_bytes": 561
+        },
+        {
+            "file": "sql/06_curated/views/curated__menu_item_price_availability_status_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "96ca091da374b28243af0a45aa923895a6c7105baddb7b4434dcb0674143eb34",
+            "size_bytes": 2126
+        },
+        {
+            "file": "sql/06_curated/views/curated__menu_item_price_timeline_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "21be5e23a501e603e52271e80c6c9d7251c2882ecde012ee3f6426a84d1bfd86",
+            "size_bytes": 719
+        },
+        {
+            "file": "sql/06_curated/views/curated__menu_item_restaurant_dependency_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "467a18d8a565e5d4a2957173488699a915a6dd6667b7784fb7eb4ccd6b6f9b28",
+            "size_bytes": 1096
+        },
+        {
+            "file": "sql/06_curated/views/curated__restaurants_available_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "3f27bd328239de557934042d838069fdb976d95dc73379957bbf6ebdc8004650",
+            "size_bytes": 429
+        },
+        {
+            "file": "sql/06_curated/views/curated__restaurants_valid_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "b740300f15e41b11ab8f56f383f2a703d7fd4afae7f65f1928dc3a758ef8d05a",
+            "size_bytes": 538
+        },
+        {
+            "file": "sql/11_delta_work/procedures/delta_work__process_customer_batch__a0a986b618dc.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "PROCEDURE",
+            "sha256": "bfa485001dda641cf6d508d0dec3afe8212cf702d301b7125a36459662aa0548",
+            "size_bytes": 19726
+        },
+        {
+            "file": "sql/11_delta_work/procedures/delta_work__process_food_category_batch__a0a986b618dc.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "PROCEDURE",
+            "sha256": "8c9b0fc5ecde075006dc5e2326841c53c647109f264187498fc03eefebb142f5",
+            "size_bytes": 15925
+        },
+        {
+            "file": "sql/11_delta_work/procedures/delta_work__process_menu_item_batch__a0a986b618dc.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "PROCEDURE",
+            "sha256": "51d4095297a650f6b3a11cb31f6a54d106c85a84a94cd4ed84797efe090de26e",
+            "size_bytes": 16022
+        },
+        {
+            "file": "sql/11_delta_work/procedures/delta_work__process_menu_item_price_batch__a0a986b618dc.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "PROCEDURE",
+            "sha256": "517d243fb9e7cbbeeb058b696c9c0b93746e205c768c480d32f4fecfc54477c9",
+            "size_bytes": 17802
+        },
+        {
+            "file": "sql/11_delta_work/procedures/delta_work__process_pending_customer_batch__2e38e77b22c3.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "PROCEDURE",
+            "sha256": "4d9707cb3a3fa2c79514853e14c225510162965ce34662abc95644f81b2a4786",
+            "size_bytes": 1444
+        },
+        {
+            "file": "sql/11_delta_work/procedures/delta_work__process_restaurant_batch__a0a986b618dc.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "PROCEDURE",
+            "sha256": "e6c4c7226eee3ecab9ad9bf9b6b589c02477467507aa1d93c72ac9bdd7adb4e1",
+            "size_bytes": 16022
+        },
+        {
+            "file": "sql/11_delta_work/tables/delta_work__customers_baseline_backup.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "02af648eff6d0293ba11680c25b724a9394d9505a62d61c849529c39e2b48c0b",
+            "size_bytes": 499
+        },
+        {
+            "file": "sql/11_delta_work/tables/delta_work__customer_delta_action_snapshot.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "388c787be9cf1aeb2af3ba915425d535b2bbffbb23a61d7f040f7bb3123245db",
+            "size_bytes": 973
+        },
+        {
+            "file": "sql/11_delta_work/tables/delta_work__customer_delta_quarantine.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "b1543c06c660d8c08598d284ff1ee25015e423fc306e5e4c060b9b3e5f9ac3f6",
+            "size_bytes": 912
+        },
+        {
+            "file": "sql/11_delta_work/tables/delta_work__customer_delta_source.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "97900fb104fb0e3eddf737f4d8b28726e9308d8f46be736e4dcc26594a60649c",
+            "size_bytes": 567
+        },
+        {
+            "file": "sql/11_delta_work/tables/delta_work__customer_delta_target.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "f11cfac9dd0f845b94433d25d88b86c3f241b8745091bd3495792c5b0722baff",
+            "size_bytes": 544
+        },
+        {
+            "file": "sql/11_delta_work/tables/delta_work__customer_processing_state.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "b9aea6473121f5454bc392310d6680d4ec1b4d4e8fc8a15049265521dada8521",
+            "size_bytes": 591
+        },
+        {
+            "file": "sql/11_delta_work/tables/delta_work__food_categories_baseline_backup.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "3328311984c0e450b41222d384a04c50836fc2eb719e5cafdf810a007a039167",
+            "size_bytes": 515
+        },
+        {
+            "file": "sql/11_delta_work/tables/delta_work__food_category_delta_action_snapshot.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "76c9c460b5cb712d7f31575a8a98c8fff2e028af37867ee85ff62bbe179bab85",
+            "size_bytes": 963
+        },
+        {
+            "file": "sql/11_delta_work/tables/delta_work__food_category_delta_quarantine.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "7454d0e649a33c0d41587563e7782c749b765788f175a57cd8ad5e966e5a6eb8",
+            "size_bytes": 902
+        },
+        {
+            "file": "sql/11_delta_work/tables/delta_work__food_category_delta_source.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "2a9b4b5d03084228e874fac14558271c6c54ee02c3cf7728e43e43667dbf0ac0",
+            "size_bytes": 557
+        },
+        {
+            "file": "sql/11_delta_work/tables/delta_work__food_category_processing_state.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "88736713819607a59c4903f823a4f6d0afe21e537e4642bec1e17be5f7e64633",
+            "size_bytes": 601
+        },
+        {
+            "file": "sql/11_delta_work/tables/delta_work__menu_items_baseline_backup.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "036e87aedaedf00d6f6ebc9682b030ceebcbcb637e2c00c371ff65f844b9679e",
+            "size_bytes": 811
+        },
+        {
+            "file": "sql/11_delta_work/tables/delta_work__menu_item_delta_action_snapshot.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "1d768e6c6077cc24b1ec86f7e7e2a8427c7c20a73ef0548e7a9bed6d8ec36018",
+            "size_bytes": 993
+        },
+        {
+            "file": "sql/11_delta_work/tables/delta_work__menu_item_delta_quarantine.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "fc7bda5f41c0150b74e6a5977cba33bf365b3204b22b964ba38ad43f7e751428",
+            "size_bytes": 931
+        },
+        {
+            "file": "sql/11_delta_work/tables/delta_work__menu_item_delta_source.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "db9040afd9689ea71a17d0d1ce431f6c3d58d19cb25a0949b6ed93adccd4d530",
+            "size_bytes": 586
+        },
+        {
+            "file": "sql/11_delta_work/tables/delta_work__menu_item_prices_baseline_backup.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "2eb6dbfdb734d3a9449083ac99c960bdbe1dd325fc2ee5de9c0a19a608c3ab9a",
+            "size_bytes": 692
+        },
+        {
+            "file": "sql/11_delta_work/tables/delta_work__menu_item_price_delta_action_snapshot.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "87d39f4d5ddfd8856c88c5d3beb4ef744fdbc35e5ff990a375347367d7660ffe",
+            "size_bytes": 1114
+        },
+        {
+            "file": "sql/11_delta_work/tables/delta_work__menu_item_price_delta_quarantine.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "1d4aaca74738594b8175ae5824b5163b03a3b744096f98898e2ace81e70b8479",
+            "size_bytes": 1056
+        },
+        {
+            "file": "sql/11_delta_work/tables/delta_work__menu_item_price_delta_source.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "3043a55b8eb5c16b55e6c2640561a0d64e236fe3eace1ad0b7959e34bbec267b",
+            "size_bytes": 625
+        },
+        {
+            "file": "sql/11_delta_work/tables/delta_work__menu_item_price_processing_state.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "3120741eaa1c83d8faed7c476937f57ae18ffa2bb2a950b3bd3ebd19c447db7d",
+            "size_bytes": 599
+        },
+        {
+            "file": "sql/11_delta_work/tables/delta_work__menu_item_processing_state.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "f9e5f4d574c4bc0921561b12dc691a3019231c7b8bd6685c5e9bf129e1a5e478",
+            "size_bytes": 595
+        },
+        {
+            "file": "sql/11_delta_work/tables/delta_work__restaurants_baseline_backup.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "a2d146a16cc3078521a0624e9d5227f7ff1ce353e949e6eee13a055815221f03",
+            "size_bytes": 526
+        },
+        {
+            "file": "sql/11_delta_work/tables/delta_work__restaurant_delta_action_snapshot.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "99a1175da05c0b4b7f32423db42854d573526658a41ec0526b619635538e40aa",
+            "size_bytes": 998
+        },
+        {
+            "file": "sql/11_delta_work/tables/delta_work__restaurant_delta_quarantine.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "257e0111b096631d034f0a75fb68db7ee3b746be89f276fe7087b32e7c614c41",
+            "size_bytes": 935
+        },
+        {
+            "file": "sql/11_delta_work/tables/delta_work__restaurant_delta_source.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "48ee23d9eb04da8c6bd930862c0b4f961d4204ad80c357e290bbccf783886372",
+            "size_bytes": 590
+        },
+        {
+            "file": "sql/11_delta_work/tables/delta_work__restaurant_processing_state.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "2fbcbb49e6658b2b5c87340223c936034eaf64c924cc652a44afdde523690b37",
+            "size_bytes": 599
+        },
+        {
+            "file": "sql/11_delta_work/tasks/delta_work__customer_delta_pipeline_task.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TASK",
+            "sha256": "ea25d79de0626861e5a727ac18251a8afec77307529d7201087da6d8f597b845",
+            "size_bytes": 397
+        },
+        {
+            "file": "sql/11_delta_work/views/delta_work__customer_batch_health_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "00e2bcd7e41f1d73757f1f09e43c87162af49ac677bd870174484d5e89fe57b1",
+            "size_bytes": 1999
+        },
+        {
+            "file": "sql/11_delta_work/views/delta_work__customer_circuit_breaker_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "0ded3b297ed4185f7d1723ed8102879b96006e39b595b588ee2402b08cb81dc8",
+            "size_bytes": 2315
+        },
+        {
+            "file": "sql/11_delta_work/views/delta_work__customer_delta_action_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "b8d8328f3fd2661c020438c097e8621f6d8185c1cb3525e9acc2f36b123e52f7",
+            "size_bytes": 3825
+        },
+        {
+            "file": "sql/11_delta_work/views/delta_work__customer_delta_validation_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "57ae9501998383437aa54416431b3ebd632f26d19f34946a9321d5aceb158842",
+            "size_bytes": 2157
+        },
+        {
+            "file": "sql/11_delta_work/views/delta_work__customer_pending_batches_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "d66ace9e3efa2337335084b2c1acc1cd53bbcf197f242b4679390d7eb9ae494d",
+            "size_bytes": 1167
+        },
+        {
+            "file": "sql/11_delta_work/views/delta_work__food_category_batch_health_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "c3517a7417c9bf14bf0715aabc96b36b8cbae26371d8a3afde70001fd5ce9ab9",
+            "size_bytes": 1911
+        },
+        {
+            "file": "sql/11_delta_work/views/delta_work__food_category_circuit_breaker_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "1870b23bc3813495479280fe398b54cd2b4c1895fc0aff9ed0c7b7363309659f",
+            "size_bytes": 2956
+        },
+        {
+            "file": "sql/11_delta_work/views/delta_work__food_category_delta_action_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "0cb416506283ff8b6f0d7bc1b890a3e33fd963ceff11199c4ed9322997a81de7",
+            "size_bytes": 4196
+        },
+        {
+            "file": "sql/11_delta_work/views/delta_work__food_category_delta_validation_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "1db257349f55be1632bb0310d16f5ac3c0c40f0242ff1b787ec1e0836d9efba4",
+            "size_bytes": 2268
+        },
+        {
+            "file": "sql/11_delta_work/views/delta_work__food_category_pending_batches_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "727e1a0298885c5b797f0484b5ef5f1b43a8f864e5db3e0d37d311133959aecb",
+            "size_bytes": 1289
+        },
+        {
+            "file": "sql/11_delta_work/views/delta_work__menu_item_batch_health_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "b3e2dc4f31f2b0761c476680993b38fcfd46c51002a581b1db2323b7ea62779b",
+            "size_bytes": 2065
+        },
+        {
+            "file": "sql/11_delta_work/views/delta_work__menu_item_circuit_breaker_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "6cb8d202a2737e8077f84c96ac232f161cffc4e9afc2ae628cb406a84236b2e7",
+            "size_bytes": 3170
+        },
+        {
+            "file": "sql/11_delta_work/views/delta_work__menu_item_delta_action_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "c484356c68c720351b09473d75c0398d3a722a39da11e10e13dc7845f006cb85",
+            "size_bytes": 4216
+        },
+        {
+            "file": "sql/11_delta_work/views/delta_work__menu_item_delta_validation_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "b8182c059a7e1f91c884dc815b5db56b4e60899f7330d8e4f8098ea5bcb76cd5",
+            "size_bytes": 4481
+        },
+        {
+            "file": "sql/11_delta_work/views/delta_work__menu_item_pending_batches_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "caff0d5aeb1721f8f99723c91112b5e067dccf721b94a4012396674787047f2f",
+            "size_bytes": 1113
+        },
+        {
+            "file": "sql/11_delta_work/views/delta_work__menu_item_price_batch_health_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "67afac36834a370d13f8a6c5d74f3f5d4c68e097fcc2c1b884fd8c704ac3efa8",
+            "size_bytes": 2024
+        },
+        {
+            "file": "sql/11_delta_work/views/delta_work__menu_item_price_circuit_breaker_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "af3b83861b936364db534832cf412609ddd0db3bc8f583fd4f2e9012cf66848e",
+            "size_bytes": 4306
+        },
+        {
+            "file": "sql/11_delta_work/views/delta_work__menu_item_price_conflict_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "7356f6d00e9130501fae937774f89b574b76f2b56c66013ec9eb0e5331678a54",
+            "size_bytes": 724
+        },
+        {
+            "file": "sql/11_delta_work/views/delta_work__menu_item_price_date_conflict_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "c1e33a5cb448aa8e67f11e1ff069dbd96521c4d365815db18870cbf292852023",
+            "size_bytes": 773
+        },
+        {
+            "file": "sql/11_delta_work/views/delta_work__menu_item_price_delta_action_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "8f3a3e3598ded561f6705faba3ab28a2e45966650a8e91cd6b11da9c8a9e98d7",
+            "size_bytes": 4357
+        },
+        {
+            "file": "sql/11_delta_work/views/delta_work__menu_item_price_delta_validation_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "46ad8e53f6d03a9e0dd0488024815a50856a0f59a51057116c3e19880ef18c13",
+            "size_bytes": 5523
+        },
+        {
+            "file": "sql/11_delta_work/views/delta_work__menu_item_price_pending_batches_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "fbf4200aaaa1e0fba2c4e76bb874b94f98d70be0317db04e40cb13ad8f44d396",
+            "size_bytes": 1142
+        },
+        {
+            "file": "sql/11_delta_work/views/delta_work__menu_item_price_projected_state_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "ce7386f6ff39bec24b22277f7446aad27aebf739c74276a7df2fe0d72065addb",
+            "size_bytes": 1741
+        },
+        {
+            "file": "sql/11_delta_work/views/delta_work__restaurant_batch_health_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "62fa1f4928ca93a3b965024ffdb1ff67cfcb058b2aca27fdb4c5396e78b43992",
+            "size_bytes": 2034
+        },
+        {
+            "file": "sql/11_delta_work/views/delta_work__restaurant_circuit_breaker_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "bdda1c5243427d86d29f25d1187df4bba8348caff4da7bf1ef375aee4326aecb",
+            "size_bytes": 2712
+        },
+        {
+            "file": "sql/11_delta_work/views/delta_work__restaurant_delta_action_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "51aab546133970266f2d5fec648971a7b8b3e77cb5cd2e2305750357be7a29d7",
+            "size_bytes": 4175
+        },
+        {
+            "file": "sql/11_delta_work/views/delta_work__restaurant_delta_validation_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "c740839be51dfb6555a0f447ed9eb9e584a1c7607a63aadca51160372d086345",
+            "size_bytes": 2437
+        },
+        {
+            "file": "sql/11_delta_work/views/delta_work__restaurant_pending_batches_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "a2378a9fb6864f0be6ddbd35375e5ea003f2d1246676b25e01c81462822f1639",
+            "size_bytes": 1250
+        },
+        {
+            "file": "sql/03_master_data/tables/master_data__currency_master.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "50467a38d13204ff0f02aef0ea7030f241c2019f4c3b1c1e46d941dcfdf5700c",
+            "size_bytes": 468
+        },
+        {
+            "file": "sql/03_master_data/tables/master_data__food_type_mapping.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "af8b02d8ca5a9930cccc4ecb6be7ed54ccfebee52dca6a0d8d861bd889b8ae98",
+            "size_bytes": 587
+        },
+        {
+            "file": "sql/03_master_data/tables/master_data__food_type_master.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "849458e91540db0ca1815eed9b8b4bde0c416d7dec0cfe756b80215b51a99506",
+            "size_bytes": 444
+        },
+        {
+            "file": "sql/03_master_data/tables/master_data__status_master.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "30631c8c0eb28c6e1869d95b346ff5482586780d097b25510dda24c3bc1b0c2a",
+            "size_bytes": 473
+        },
+        {
+            "file": "sql/09_orchestration/procedures/orchestration__dispatch_entity_batch__c203e74ecf77.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "PROCEDURE",
+            "sha256": "27b9d0a78e30789b5901662a1ac14bbbfa6ff08362d837707a6d79da4bdc211f",
+            "size_bytes": 4104
+        },
+        {
+            "file": "sql/09_orchestration/procedures/orchestration__process_pending_batches__b66c99baaa29.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "PROCEDURE",
+            "sha256": "02740601636f09d0ea5ac87d3422e18667609a38845fe3171b3d1ee062255026",
+            "size_bytes": 3891
+        },
+        {
+            "file": "sql/09_orchestration/tasks/orchestration__zebracart_unified_pipeline_task.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TASK",
+            "sha256": "6de209c26161263feee7b10f7f7dd0f3fac38367ff6c69332b3bff71f92b5c1b",
+            "size_bytes": 490
+        },
+        {
+            "file": "sql/09_orchestration/views/orchestration__entity_dependency_blockers_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "97e749bbda7793e28888c7ee1529a3c07d9f92cf849bbf42cd94e71af494594d",
+            "size_bytes": 790
+        },
+        {
+            "file": "sql/09_orchestration/views/orchestration__entity_dependency_closure_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "3ada63659f0cd56fd84fc715e8d2331e2ecc1c41ce07b564b396e96b6bf494f1",
+            "size_bytes": 1553
+        },
+        {
+            "file": "sql/09_orchestration/views/orchestration__outstanding_entity_batches_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "6f382efabed9361397c1d5265ccf801075ab311a0d767b2c0e2017fcee458fea",
+            "size_bytes": 1470
+        },
+        {
+            "file": "sql/09_orchestration/views/orchestration__pipeline_dispatch_queue_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "4c7e2dc1c361598a146305be1c35abd72b74ae5584612d04d62b5a1bbcc0a6de",
+            "size_bytes": 930
+        },
+        {
+            "file": "sql/09_orchestration/views/orchestration__unified_batch_eligibility_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "d3c089d01a8042ab128ff4db136f74d63853a47455db698ceae27d33c997332c",
+            "size_bytes": 2191
+        },
+        {
+            "file": "sql/09_orchestration/views/orchestration__unified_pending_batches_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "0c6e5df0ad61664d79b535e6122996b50778538e5c4b7318dbcc4837c61f817e",
+            "size_bytes": 3114
+        },
+        {
+            "file": "sql/04_raw/file_formats/raw__zebra_csv_format.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "FILE_FORMAT",
+            "sha256": "8394303da96ae2206c787bd494379cab77ef75ed1f4fd31f88209d53202d441d",
+            "size_bytes": 312
+        },
+        {
+            "file": "sql/08_snowpipe/pipes/raw__customers_snowpipe.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "PIPE",
+            "sha256": "a94c6633e4778da468e45bbdec256bd19412d7e84db50920659e778cd4af35c4",
+            "size_bytes": 1033
+        },
+        {
+            "file": "sql/08_snowpipe/pipes/raw__food_categories_snowpipe.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "PIPE",
+            "sha256": "fc3d3954ebf6467f1ed1f5738849673459a75d703a172d8b83703d7bf8f1a5f7",
+            "size_bytes": 1044
+        },
+        {
+            "file": "sql/08_snowpipe/pipes/raw__menu_items_snowpipe.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "PIPE",
+            "sha256": "6b4483453552cd54a89ed0c0cf34ab57fad8df030fe435f38d66a7538c59643e",
+            "size_bytes": 1065
+        },
+        {
+            "file": "sql/08_snowpipe/pipes/raw__menu_item_prices_snowpipe.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "PIPE",
+            "sha256": "267023ad61d5c0fb7c1d74c02ae752b7f2ce190f4a129f80a2caa0a657b022bf",
+            "size_bytes": 1105
+        },
+        {
+            "file": "sql/08_snowpipe/pipes/raw__restaurants_snowpipe.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "PIPE",
+            "sha256": "43bb0241a8fb5dd414926be882c76da825b27695f869cc0ea89e16802e452042",
+            "size_bytes": 1070
+        },
+        {
+            "file": "sql/04_raw/procedures/raw__ingest_customer_file__eee3242c5601.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "PROCEDURE",
+            "sha256": "ded253fcd87d6ebf9796f5fae8378ebcfd31e13a7ae76fac024eb17798a0c733",
+            "size_bytes": 10995
+        },
+        {
+            "file": "sql/04_raw/procedures/raw__ingest_entity_file__b2e9c67f6691.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "PROCEDURE",
+            "sha256": "d51820182fa8fef84908cbc29d53f5a8c7055a9465a342496962f5a79abb0f1f",
+            "size_bytes": 22275
+        },
+        {
+            "file": "sql/08_snowpipe/procedures/raw__promote_customer_snowpipe_file__1923db75f8a8.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "PROCEDURE",
+            "sha256": "35d28e2466e3dc7cd780865209e522a858741aa45a52843f21a91b8e625f4841",
+            "size_bytes": 12554
+        },
+        {
+            "file": "sql/08_snowpipe/procedures/raw__promote_entity_snowpipe_file__af9b0bf57548.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "PROCEDURE",
+            "sha256": "8db5d1f183de830d716357424e46c17fb6dd845f51cbd686d9522a23073cdbd6",
+            "size_bytes": 24911
+        },
+        {
+            "file": "sql/08_snowpipe/procedures/raw__promote_entity_snowpipe_file_v2__af9b0bf57548.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "PROCEDURE",
+            "sha256": "d8e582eede0674fe525bf1ffae72ad0d21a69d2bcd170e675e4a49c912cb59e5",
+            "size_bytes": 25583
+        },
+        {
+            "file": "sql/04_raw/stages/raw__raw_stage.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "STAGE",
+            "sha256": "fc9a809ef3f67ecf15725a597d38194fa9a31bd54dcede4ca404cb076c137681",
+            "size_bytes": 609
+        },
+        {
+            "file": "sql/08_snowpipe/stages/raw__snowpipe_stage.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "STAGE",
+            "sha256": "7808b295f6db97b8c95fadf2e0ae7380f8cd467c8b82da8083b67cb342d873a2",
+            "size_bytes": 630
+        },
+        {
+            "file": "sql/04_raw/tables/raw__customers_delta_raw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "66b1b2af8bb41d8eab502490421bbb7be2e7c0c3d0ab6360c35dcf7e4d1728ee",
+            "size_bytes": 669
+        },
+        {
+            "file": "sql/04_raw/tables/raw__customers_ingestion_test.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "7146fc55010b2db172195a32cedca81ba17f0431e348942d2230c6976263e7a2",
+            "size_bytes": 516
+        },
+        {
+            "file": "sql/04_raw/tables/raw__customers_raw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "8ca5f4e51214961f16d21e847cfb6f073ea0defabf09c6a4ff938b39b5512044",
+            "size_bytes": 370
+        },
+        {
+            "file": "sql/08_snowpipe/tables/raw__customers_snowpipe_landing.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "3add09b8d3e8b40c7361db9b412dc2428682279f8636d0fc047f665c6f3cd4fc",
+            "size_bytes": 671
+        },
+        {
+            "file": "sql/04_raw/tables/raw__food_categories_delta_raw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "84e4557db0673966efee409a2a72563b79ab45003df97c58ab0a639dc8f33d73",
+            "size_bytes": 651
+        },
+        {
+            "file": "sql/04_raw/tables/raw__food_categories_raw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "05fd3beaa40325146f29cbc232c1e855c253ad11591d95fb1ed187ea17a117ab",
+            "size_bytes": 362
+        },
+        {
+            "file": "sql/08_snowpipe/tables/raw__food_categories_snowpipe_landing.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "a6c54f3732cd95aca0c8138ee68d6f04aad3fcb20354cda4203bcd72c1099c16",
+            "size_bytes": 668
+        },
+        {
+            "file": "sql/04_raw/tables/raw__menu_items_delta_raw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "242afde738af82c1ec9395ceed13805ae3221178cefae638763290251ae472ac",
+            "size_bytes": 691
+        },
+        {
+            "file": "sql/04_raw/tables/raw__menu_items_raw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "6fc2b7bc6960f0a249d57a0aa52c5791d0188c9e484dc50452ce1b84b8a4f2dc",
+            "size_bytes": 628
+        },
+        {
+            "file": "sql/08_snowpipe/tables/raw__menu_items_snowpipe_landing.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "525694af5d4a110ef7670856b22d0e7a3a6a46fd092c3035f62e38a52b482c62",
+            "size_bytes": 704
+        },
+        {
+            "file": "sql/04_raw/tables/raw__menu_item_prices_delta_raw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "09f330cee0d0329d5ebc03e65b912f9c6791630b6b3e068455357407e56f1fc0",
+            "size_bytes": 707
+        },
+        {
+            "file": "sql/04_raw/tables/raw__menu_item_prices_raw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "d2adccdbf7b7e65077d7e7d5375e9588ed634f8a4acc3c72402bbf00b87845dd",
+            "size_bytes": 522
+        },
+        {
+            "file": "sql/08_snowpipe/tables/raw__menu_item_prices_snowpipe_landing.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "3f0df463b0e9dddd517efdaa289e0f011b3fae7b14cf78fb4713898778411d06",
+            "size_bytes": 726
+        },
+        {
+            "file": "sql/04_raw/tables/raw__restaurants_delta_raw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "c97720c80bd7af8d172194075fdebee121975fac3a6c4d1feddcff0d9f2740ab",
+            "size_bytes": 692
+        },
+        {
+            "file": "sql/04_raw/tables/raw__restaurants_raw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "61d7baef9d2836b3b919bf39cbd7f623382bced5cc9911b311876dc597a7ffa0",
+            "size_bytes": 395
+        },
+        {
+            "file": "sql/08_snowpipe/tables/raw__restaurants_snowpipe_landing.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "9559f8572bcb76d7f65f13ca75b29ec7f554d999281f2163d96d1776ee08d1c9",
+            "size_bytes": 706
+        },
+        {
+            "file": "sql/04_raw/views/raw__customers_delta_compatibility_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "749621ba658e88286a8b3f24180b131c97c45fce3cd21175a68f1c92ebe0cb56",
+            "size_bytes": 2269
+        },
+        {
+            "file": "sql/08_snowpipe/views/raw__customers_snowpipe_file_inventory_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "b009bcfdbb23284d59c10e10d07b412a1e6a065cf9ae042ba7b85098d6261343",
+            "size_bytes": 1704
+        },
+        {
+            "file": "sql/04_raw/views/raw__food_categories_delta_compatibility_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "c155f4f3f67ddc315cd903e2e1007a59f0bde02069895550ffc202fb5725656b",
+            "size_bytes": 2039
+        },
+        {
+            "file": "sql/04_raw/views/raw__menu_items_delta_compatibility_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "7b5829e81b6fee3981e0d08f78e773d20832c4b656a47bf5574358fcccd7c92a",
+            "size_bytes": 2019
+        },
+        {
+            "file": "sql/04_raw/views/raw__menu_item_prices_delta_compatibility_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "6d672e22d9b6542aa4086922828f51f382aa89e54db1f4dd820bcc2d97b486e4",
+            "size_bytes": 1757
+        },
+        {
+            "file": "sql/04_raw/views/raw__restaurants_delta_compatibility_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "3b32066e0c8c4a0fa6d4761421b0315baded56b40474bc91d0ddaf112678b207",
+            "size_bytes": 2191
+        },
+        {
+            "file": "sql/05_staging/tables/staging__customers_quarantine.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "0d5e57a10a1ff0edcebd7a4a6a9e36cac8729568114ecd05d4e16e9ac649d30e",
+            "size_bytes": 442
+        },
+        {
+            "file": "sql/05_staging/tables/staging__customers_stg.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "331766d4b731a2453f672de448c796e7dff866d89abc2f767abc85ec123cbe1d",
+            "size_bytes": 340
+        },
+        {
+            "file": "sql/05_staging/tables/staging__food_categories_quarantine.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "0b6a350b7c801bb63d3447ce50ed9d962972420ac45b10519c363afefc90ca8c",
+            "size_bytes": 457
+        },
+        {
+            "file": "sql/05_staging/tables/staging__food_categories_stg.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "6c2e68e3826b85430dbffeaeefd21db5c7d903c58fb0347e710ec13de137a858",
+            "size_bytes": 332
+        },
+        {
+            "file": "sql/05_staging/tables/staging__menu_items_quarantine.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "99a3ff88593bcfc2064d80f3d317a5a77cfd39d3b39a116c29aef3a487c50819",
+            "size_bytes": 555
+        },
+        {
+            "file": "sql/05_staging/tables/staging__menu_items_stg.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "2aa4fbbbeb03f94197018946d662b7849b47b5436b0a489e849ef73310663971",
+            "size_bytes": 360
+        },
+        {
+            "file": "sql/05_staging/tables/staging__menu_items_stg_v2.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "41ee0f65c38ec8f16c574a753d6ee0d4c178738e33b52655bf22403ec02c9634",
+            "size_bytes": 365
+        },
+        {
+            "file": "sql/05_staging/tables/staging__menu_item_prices_quarantine.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "571cbcdfa5e9739b5e4523a0d3e2ebf5d94a0147f7ed0c2541ba6909559089a0",
+            "size_bytes": 624
+        },
+        {
+            "file": "sql/05_staging/tables/staging__menu_item_prices_stg.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "63892dc2a9391d9cd8491594dbdbfa2d3ed224f27ca2929f40702ca6256bb91e",
+            "size_bytes": 464
+        },
+        {
+            "file": "sql/05_staging/tables/staging__restaurants_quarantine.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "6e06142aa91004e3624daadc84aa19ce38bcb2b0394f766438be41fb2fd1e2ae",
+            "size_bytes": 488
+        },
+        {
+            "file": "sql/05_staging/tables/staging__restaurants_stg.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "TABLE",
+            "sha256": "5ec7a44d53e2508a4e139f1c430829f620dcb048583270bbc905812f8d2d4658",
+            "size_bytes": 363
+        },
+        {
+            "file": "sql/05_staging/views/staging__customers_active_validation_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "62e35058115cd35bbdf0de26f419fe73f70eb0f2bfc2676c1c6f5786b8881706",
+            "size_bytes": 396
+        },
+        {
+            "file": "sql/05_staging/views/staging__customers_validation_v2_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "43d9e49cba1ef0fe9e4caf20633b299977f750c04924e80d004ed9eceb001f47",
+            "size_bytes": 1624
+        },
+        {
+            "file": "sql/05_staging/views/staging__customers_validation_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "b41cd2f24af6615569b536a9b7fb8c25b51bf68b92c5be8f699598a4e1e976f1",
+            "size_bytes": 1221
+        },
+        {
+            "file": "sql/05_staging/views/staging__food_categories_active_validation_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "86ef48bf775aa828393c3d1e636ee53b0bc6d2f27caa029095fbf8075725d639",
+            "size_bytes": 418
+        },
+        {
+            "file": "sql/05_staging/views/staging__food_categories_validation_v2_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "7763bb0ab77a40b08cf013dc6be760969580bd655e01dd369e5108f3024e1ffa",
+            "size_bytes": 1446
+        },
+        {
+            "file": "sql/05_staging/views/staging__food_categories_validation_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "21a24b12164c6dfd76939454d989e9f4d9e6336909d9906d7166116a803ef8fe",
+            "size_bytes": 1370
+        },
+        {
+            "file": "sql/05_staging/views/staging__menu_items_active_validation_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "22dda5629abf849048d24eef17dfa2adeb8e48e1c266ddc8b6bc840f0d6eddc4",
+            "size_bytes": 482
+        },
+        {
+            "file": "sql/05_staging/views/staging__menu_items_active_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "a46dcfb1d39eec3907fc74b551a43b1096480035a5727492abb6d66fb6772def",
+            "size_bytes": 444
+        },
+        {
+            "file": "sql/05_staging/views/staging__menu_items_master_test_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "7851a0e2d29642c4d8e0615697acd6fc462d0d2fd9c598da4eab289c4371f6a3",
+            "size_bytes": 1119
+        },
+        {
+            "file": "sql/05_staging/views/staging__menu_items_validation_v2_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "3581ebb37a48e076e93ce6a6ec61da884524684f49adb1134d771e3738de8dd5",
+            "size_bytes": 3072
+        },
+        {
+            "file": "sql/05_staging/views/staging__menu_items_validation_v3_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "183cb6793e293b2e05460ca22eb53c0542205f09a13ed217e271cde284ceaac9",
+            "size_bytes": 2236
+        },
+        {
+            "file": "sql/05_staging/views/staging__menu_items_validation_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "cc4171d8852901cab7ddfd9981247f7b204dbf4fe4b8d8923d573e42437241f9",
+            "size_bytes": 2983
+        },
+        {
+            "file": "sql/05_staging/views/staging__menu_item_prices_active_validation_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "055b80c3b3108f46267e7923d94b3600d8cca7bd8f269e6fe418116ba733a021",
+            "size_bytes": 543
+        },
+        {
+            "file": "sql/05_staging/views/staging__menu_item_prices_validation_v2_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "0a52b31ef8e4846b4a988c27d6747e033e1d1770d234d1be19d27b9cc7232a68",
+            "size_bytes": 2764
+        },
+        {
+            "file": "sql/05_staging/views/staging__menu_item_prices_validation_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "81f8ca630733c27a1a8a1e618ee25a059a5980beab9e2aa7f3144c92994f52e9",
+            "size_bytes": 2598
+        },
+        {
+            "file": "sql/05_staging/views/staging__restaurants_active_validation_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "70f7b914f8b9f0b8d05b90b5049b10fa56f4a3811f45e25799e5e9d786ccf091",
+            "size_bytes": 435
+        },
+        {
+            "file": "sql/05_staging/views/staging__restaurants_validation_v2_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "eb9b676b07ea41244bb1c45f88b1d9b2a956ff613ce5e65671793106ca8b021c",
+            "size_bytes": 1972
+        },
+        {
+            "file": "sql/05_staging/views/staging__restaurants_validation_vw.sql",
+            "category": "OBJECT_DDL",
+            "object_type": "VIEW",
+            "sha256": "fb51cdf6572c41e7674612793269e1fa6c2fedce6d84ed4ca62c5789612b4b60",
+            "size_bytes": 1890
+        },
+        {
+            "file": "sql/12_seed_data/01_master_data__food_type_master_seed.sql",
+            "category": "SEED_DATA",
+            "object_type": "SEED",
+            "sha256": "d6e3fa0c72ff7f8af4ab7f38c23c677cb7eda03bf8204bff44ebfdbe53362f41",
+            "size_bytes": 1466
+        },
+        {
+            "file": "sql/12_seed_data/02_master_data__food_type_mapping_seed.sql",
+            "category": "SEED_DATA",
+            "object_type": "SEED",
+            "sha256": "b482d146e2ee4cc1a321574b115d6274f261473b953f18dff0750ba5c811fe12",
+            "size_bytes": 1928
+        },
+        {
+            "file": "sql/12_seed_data/03_master_data__status_master_seed.sql",
+            "category": "SEED_DATA",
+            "object_type": "SEED",
+            "sha256": "027841154e6f6c6476d67beae46d9ac19df41454f2d400c8143f36fd9b86cc48",
+            "size_bytes": 2132
+        },
+        {
+            "file": "sql/12_seed_data/04_master_data__currency_master_seed.sql",
+            "category": "SEED_DATA",
+            "object_type": "SEED",
+            "sha256": "1e6da32b78c614ae4affcefa6d52cbf0728ababe37c409c323085188f101ff86",
+            "size_bytes": 826
+        },
+        {
+            "file": "sql/12_seed_data/05_control__source_processing_policy_seed.sql",
+            "category": "SEED_DATA",
+            "object_type": "SEED",
+            "sha256": "e1c728059f9d38ee3f5044ca2e177755c2df06a273a74aa959cad99e3c7de40f",
+            "size_bytes": 2580
+        },
+        {
+            "file": "sql/12_seed_data/06_control__source_ingestion_config_seed.sql",
+            "category": "SEED_DATA",
+            "object_type": "SEED",
+            "sha256": "028bd7f25a2b4d3010eb4d7107fad17f7869a546ba4d62191a36da1190905a10",
+            "size_bytes": 4962
+        },
+        {
+            "file": "sql/12_seed_data/07_control__pipeline_orchestration_policy_seed.sql",
+            "category": "SEED_DATA",
+            "object_type": "SEED",
+            "sha256": "0ecdef9db5bf65b9854ced81eed9e6581e6f8cb5082939a4abb6b24d58d0b10b",
+            "size_bytes": 1845
+        },
+        {
+            "file": "sql/12_seed_data/08_control__pipeline_entity_dependency_seed.sql",
+            "category": "SEED_DATA",
+            "object_type": "SEED",
+            "sha256": "2dd840abcaaf06a6bfd9a32d5b86484958a590dc42da72070f92d8679f2f20ad",
+            "size_bytes": 1327
+        },
+        {
+            "file": "sql/12_seed_data/09_control__snowpipe_ingestion_config_seed.sql",
+            "category": "SEED_DATA",
+            "object_type": "SEED",
+            "sha256": "cee7f55cf9a8cedba1135be8ca69329b8ad6922a7dc62847b7b3f2b7704c844a",
+            "size_bytes": 5340
+        },
+        {
+            "file": "sql/01_infrastructure/02_warehouse.sql",
+            "category": "INFRASTRUCTURE",
+            "object_type": "WAREHOUSE",
+            "sha256": "1a15fe552f032aa79629da1f32aefa3e5c102b50c3b474879960643c20c8b040",
+            "size_bytes": 595
+        },
+        {
+            "file": "sql/01_infrastructure/01_database_and_schemas.sql",
+            "category": "INFRASTRUCTURE",
+            "object_type": "BOOTSTRAP",
+            "sha256": "00c314b1a840ae4d5ac9e6aef6a06726c56105895484dbd60bf7d12ed6682e50",
+            "size_bytes": 517
+        }
+    ]
+}

@@ -1,0 +1,30 @@
+-- Project: ZebraMart
+-- Object: "ZEBRA_DB"."CURATED"."CUSTOMERS_VALID_VW"
+-- Type: VIEW
+-- Reference DDL: review before deployment
+
+create or replace view ZEBRA_DB.CURATED.CUSTOMERS_VALID_VW(
+	CUSTOMER_ID,
+	FIRST_NAME,
+	LAST_NAME,
+	EMAIL,
+	MOBILE,
+	CITY,
+	CREATED_AT,
+	UPDATED_AT
+) as
+
+SELECT
+
+    CUSTOMER_ID,
+    FIRST_NAME,
+    LAST_NAME,
+    EMAIL,
+    MOBILE,
+    CITY,
+    CREATED_AT,
+    UPDATED_AT
+
+FROM ZEBRA_DB.CURATED.CUSTOMERS
+
+WHERE IS_VALID = TRUE;

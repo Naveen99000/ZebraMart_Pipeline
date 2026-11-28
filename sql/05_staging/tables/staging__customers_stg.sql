@@ -1,0 +1,13 @@
+-- Project: ZebraMart
+-- Object: "ZEBRA_DB"."STAGING"."CUSTOMERS_STG"
+-- Type: TABLE
+-- Reference DDL: review before deployment
+
+create or replace TABLE ZEBRA_DB.STAGING.CUSTOMERS_STG (
+	CUSTOMER_ID VARCHAR(20),
+	FIRST_NAME VARCHAR(300),
+	LAST_NAME VARCHAR(300),
+	EMAIL VARCHAR(150),
+	MOBILE VARCHAR(20),
+	CITY VARCHAR(300)
+);

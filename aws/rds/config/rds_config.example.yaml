@@ -1,0 +1,90 @@
+project:
+  name: ZebraMart
+  environment: dev
+  version: "1.0"
+
+aws:
+  enabled: false
+  region: us-west-2
+  account_id: ""
+
+rds:
+  deployment_mode: existing_or_new
+
+  engine: postgres
+  engine_version: ""
+
+  db_instance_identifier: zebramart-postgres-dev
+  db_instance_class: db.t4g.micro
+
+  database_name: zebramart_db
+  endpoint: ""
+  port: 5432
+
+  allocated_storage_gb: 20
+  storage_type: gp3
+  storage_encrypted: true
+
+  publicly_accessible: false
+  multi_az: false
+
+  backup_retention_days: 7
+  deletion_protection: true
+  auto_minor_version_upgrade: true
+
+network:
+  vpc_id: ""
+  db_subnet_group_name: ""
+  subnet_ids: []
+
+  rds_security_group_id: ""
+  etl_security_group_id: ""
+
+  allowed_port: 5432
+
+database_roles:
+  owner:
+    username: zebramart_owner
+    login: false
+
+  application:
+    username: zebramart_app
+    login: true
+
+  etl:
+    username: zebramart_etl
+    login: true
+
+security:
+  ssl_required: true
+  ssl_mode: verify-full
+  ssl_root_cert: ""
+
+  credentials_provider: aws_secrets_manager
+
+  admin_secret_arn: ""
+  application_secret_arn: ""
+  etl_secret_arn: ""
+
+connection:
+  connect_timeout_seconds: 30
+  application_name: ZebraMart_ETL
+  timezone: UTC
+
+deployment:
+  create_database: false
+  create_roles: false
+  deploy_schemas: false
+  deploy_cdc: false
+  deploy_extraction_control: false
+  load_seed_data: false
+
+monitoring:
+  cloudwatch_enabled: true
+  log_exports:
+    - postgresql
+
+tags:
+  Project: ZebraMart
+  Environment: dev
+  ManagedBy: DataEngineering

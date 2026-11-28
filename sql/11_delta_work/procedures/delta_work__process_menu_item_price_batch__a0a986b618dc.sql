@@ -1,0 +1,848 @@
+-- Project: ZebraMart
+-- Object: "ZEBRA_DB"."DELTA_WORK"."PROCESS_MENU_ITEM_PRICE_BATCH"(VARCHAR)
+-- Type: PROCEDURE
+-- Reference DDL: review before deployment
+
+CREATE OR REPLACE PROCEDURE ZEBRA_DB.DELTA_WORK.PROCESS_MENU_ITEM_PRICE_BATCH("P_BATCH_ID" VARCHAR)
+RETURNS VARCHAR
+LANGUAGE SQL
+EXECUTE AS OWNER
+AS '
+
+
+DECLARE
+
+    V_SUCCESS_COUNT NUMBER DEFAULT 0;
+    V_READY_COUNT NUMBER DEFAULT 0;
+    V_SOURCE_SYSTEM VARCHAR;
+
+    V_SOURCE_COUNT NUMBER DEFAULT 0;
+    V_DISTINCT_ROWS NUMBER DEFAULT 0;
+    V_INVALID_ROWS NUMBER DEFAULT 0;
+
+    V_MIN_VERSION NUMBER;
+    V_MAX_VERSION NUMBER;
+
+    V_PASS_COUNT NUMBER DEFAULT 0;
+    V_QUARANTINE_COUNT NUMBER DEFAULT 0;
+    V_REJECTION_COUNT NUMBER DEFAULT 0;
+
+    V_REPLAY_COUNT NUMBER DEFAULT 0;
+    V_STALE_COUNT NUMBER DEFAULT 0;
+    V_CONFLICT_COUNT NUMBER DEFAULT 0;
+
+    V_DQ_RATE NUMBER(10,4);
+
+    V_BREAKER_STATUS VARCHAR;
+    V_DECISION_REASON VARCHAR;
+
+    V_INSERTED NUMBER DEFAULT 0;
+    V_UPDATED NUMBER DEFAULT 0;
+    V_RESOLVED NUMBER DEFAULT 0;
+
+    V_TRANSACTION_OPEN BOOLEAN DEFAULT FALSE;
+    V_AUDIT_STARTED BOOLEAN DEFAULT FALSE;
+
+    V_ERROR_MESSAGE VARCHAR;
+    V_PRICE_CONFLICTS NUMBER DEFAULT 0;
+    E_PRICE_CONFLICT EXCEPTION (-20051, ''Post-processing price uniqueness violation'');
+
+BEGIN
+
+    -- 1. Prevent completed batch replay
+
+    SELECT COUNT(*)
+    INTO :V_SUCCESS_COUNT
+
+    FROM ZEBRA_DB.CONTROL.PIPELINE_BATCH_AUDIT
+
+    WHERE BATCH_ID = :P_BATCH_ID
+      AND BATCH_STATUS = ''SUCCESS'';
+
+    IF (V_SUCCESS_COUNT > 0) THEN
+
+        RETURN ''SKIPPED: Batch already completed'';
+
+    END IF;
+
+
+    -- 2. Verify batch readiness
+
+    SELECT
+        COUNT(*),
+        MAX(SOURCE_SYSTEM)
+
+    INTO
+        :V_READY_COUNT,
+        :V_SOURCE_SYSTEM
+
+    FROM ZEBRA_DB.CONTROL.BATCH_INGESTION_CONTROL
+
+    WHERE BATCH_ID = :P_BATCH_ID
+      AND SOURCE_TABLE = ''MENU_ITEM_PRICES''
+      AND INGESTION_MODE = ''INCREMENTAL_DELTA''
+      AND INGESTION_STATUS = ''READY''
+      AND LOADED_FILE_COUNT = EXPECTED_FILE_COUNT
+      AND READY_AT IS NOT NULL
+      AND PROCESSING_SOURCE_COUNT > 0
+
+      AND PROCESSING_SOURCE_COUNT = (
+
+          SELECT COUNT(*)
+
+          FROM ZEBRA_DB.DELTA_WORK.MENU_ITEM_PRICE_DELTA_SOURCE
+
+          WHERE BATCH_ID = :P_BATCH_ID
+
+      );
+
+    IF (V_READY_COUNT <> 1) THEN
+
+        RETURN ''REJECTED: Batch is not READY or reconciliation failed'';
+
+    END IF;
+
+
+    -- 3. Verify source record identity
+
+    SELECT
+
+        COUNT(*),
+
+        COUNT(
+            DISTINCT SOURCE_FILE_NAME,
+            SOURCE_FILE_ROW_NUMBER
+        ),
+
+        COALESCE(
+            COUNT_IF(
+                SOURCE_FILE_NAME IS NULL
+                OR SOURCE_FILE_ROW_NUMBER IS NULL
+                OR SOURCE_FILE_ROW_NUMBER <= 0
+            ),
+            0
+        )
+
+    INTO
+
+        :V_SOURCE_COUNT,
+        :V_DISTINCT_ROWS,
+        :V_INVALID_ROWS
+
+    FROM ZEBRA_DB.DELTA_WORK.MENU_ITEM_PRICE_DELTA_SOURCE
+
+    WHERE BATCH_ID = :P_BATCH_ID;
+
+
+    IF (
+        V_SOURCE_COUNT = 0
+        OR V_SOURCE_COUNT <> V_DISTINCT_ROWS
+        OR V_INVALID_ROWS > 0
+    ) THEN
+
+        RETURN ''REJECTED: Invalid source record identity'';
+
+    END IF;
+
+
+    -- 4. Initialize batch audit
+
+    MERGE INTO
+        ZEBRA_DB.CONTROL.PIPELINE_BATCH_AUDIT T
+
+    USING (
+
+        SELECT
+
+            :P_BATCH_ID AS BATCH_ID,
+
+            :V_SOURCE_SYSTEM AS SOURCE_SYSTEM
+
+    ) S
+
+    ON T.BATCH_ID = S.BATCH_ID
+
+    WHEN MATCHED THEN UPDATE SET
+
+        T.PIPELINE_NAME = ''MENU_ITEM_PRICE_DELTA_PIPELINE'',
+        T.SOURCE_SYSTEM = S.SOURCE_SYSTEM,
+        T.INGESTION_MODE = ''INCREMENTAL_DELTA'',
+        T.BATCH_STATUS = ''RUNNING'',
+        T.STARTED_AT = CURRENT_TIMESTAMP(),
+        T.COMPLETED_AT = NULL,
+        T.ERROR_MESSAGE = NULL,
+        T.CIRCUIT_BREAKER_STATUS = NULL,
+        T.INSERTED_RECORD_COUNT = 0,
+        T.UPDATED_RECORD_COUNT = 0,
+        T.RESOLVED_RECORD_COUNT = 0
+
+    WHEN NOT MATCHED THEN INSERT (
+
+        BATCH_ID,
+        PIPELINE_NAME,
+        SOURCE_SYSTEM,
+        INGESTION_MODE,
+        BATCH_STATUS,
+        STARTED_AT
+
+    )
+
+    VALUES (
+
+        S.BATCH_ID,
+        ''MENU_ITEM_PRICE_DELTA_PIPELINE'',
+        S.SOURCE_SYSTEM,
+        ''INCREMENTAL_DELTA'',
+        ''RUNNING'',
+        CURRENT_TIMESTAMP()
+
+    );
+
+    V_AUDIT_STARTED := TRUE;
+
+
+    -- 5. Evaluate circuit breaker
+
+    SELECT
+
+        MIN_SOURCE_VERSION,
+        MAX_SOURCE_VERSION,
+        PASS_RECORD_COUNT,
+        QUARANTINE_RECORD_COUNT,
+        PROCESSING_REJECTION_COUNT,
+        REPLAY_RECORD_COUNT,
+        STALE_RECORD_COUNT,
+        VERSION_CONFLICT_COUNT,
+        DQ_FAILURE_RATE,
+        CIRCUIT_BREAKER_STATUS,
+        DECISION_REASON
+
+    INTO
+
+        :V_MIN_VERSION,
+        :V_MAX_VERSION,
+        :V_PASS_COUNT,
+        :V_QUARANTINE_COUNT,
+        :V_REJECTION_COUNT,
+        :V_REPLAY_COUNT,
+        :V_STALE_COUNT,
+        :V_CONFLICT_COUNT,
+        :V_DQ_RATE,
+        :V_BREAKER_STATUS,
+        :V_DECISION_REASON
+
+    FROM
+        ZEBRA_DB.DELTA_WORK.MENU_ITEM_PRICE_CIRCUIT_BREAKER_VW
+
+    WHERE BATCH_ID = :P_BATCH_ID;
+
+
+    UPDATE ZEBRA_DB.CONTROL.PIPELINE_BATCH_AUDIT
+
+    SET
+
+        SOURCE_RECORD_COUNT = :V_SOURCE_COUNT,
+        MIN_SOURCE_VERSION = :V_MIN_VERSION,
+        MAX_SOURCE_VERSION = :V_MAX_VERSION,
+
+        PASS_RECORD_COUNT = :V_PASS_COUNT,
+        QUARANTINE_RECORD_COUNT = :V_QUARANTINE_COUNT,
+
+        PROCESSING_REJECTION_COUNT = :V_REJECTION_COUNT,
+
+        REPLAY_RECORD_COUNT = :V_REPLAY_COUNT,
+        STALE_RECORD_COUNT = :V_STALE_COUNT,
+        VERSION_CONFLICT_COUNT = :V_CONFLICT_COUNT,
+
+        DQ_FAILURE_RATE = :V_DQ_RATE,
+
+        CIRCUIT_BREAKER_STATUS = :V_BREAKER_STATUS
+
+    WHERE BATCH_ID = :P_BATCH_ID;
+
+
+    IF (
+        COALESCE(V_BREAKER_STATUS, ''BLOCKED'') <> ''ALLOWED''
+    ) THEN
+
+        UPDATE ZEBRA_DB.CONTROL.PIPELINE_BATCH_AUDIT
+
+        SET
+
+            BATCH_STATUS = ''BLOCKED'',
+            COMPLETED_AT = CURRENT_TIMESTAMP(),
+            ERROR_MESSAGE = :V_DECISION_REASON
+
+        WHERE BATCH_ID = :P_BATCH_ID;
+
+        RETURN ''BLOCKED: '' || V_DECISION_REASON;
+
+    END IF;
+
+
+    -- 6. Begin atomic processing
+
+    BEGIN TRANSACTION;
+
+    V_TRANSACTION_OPEN := TRUE;
+
+
+    SELECT CIRCUIT_BREAKER_STATUS, DECISION_REASON
+    INTO :V_BREAKER_STATUS, :V_DECISION_REASON
+    FROM ZEBRA_DB.DELTA_WORK.MENU_ITEM_PRICE_CIRCUIT_BREAKER_VW
+    WHERE BATCH_ID = :P_BATCH_ID;
+    IF (COALESCE(V_BREAKER_STATUS, ''BLOCKED'') <> ''ALLOWED'') THEN
+        ROLLBACK;
+        V_TRANSACTION_OPEN := FALSE;
+        UPDATE ZEBRA_DB.CONTROL.PIPELINE_BATCH_AUDIT
+        SET BATCH_STATUS = ''BLOCKED'',
+            CIRCUIT_BREAKER_STATUS = ''BLOCKED'',
+            COMPLETED_AT = CURRENT_TIMESTAMP(),
+            ERROR_MESSAGE = :V_DECISION_REASON
+        WHERE BATCH_ID = :P_BATCH_ID;
+        RETURN ''BLOCKED: '' || V_DECISION_REASON;
+    END IF;
+
+    -- 7. Preserve original processing decisions
+
+    DELETE FROM
+        ZEBRA_DB.DELTA_WORK.MENU_ITEM_PRICE_DELTA_ACTION_SNAPSHOT
+
+    WHERE BATCH_ID = :P_BATCH_ID;
+
+
+    INSERT INTO
+        ZEBRA_DB.DELTA_WORK.MENU_ITEM_PRICE_DELTA_ACTION_SNAPSHOT
+
+    SELECT
+
+        A.*,
+
+        CURRENT_TIMESTAMP()::TIMESTAMP_NTZ
+
+    FROM
+        ZEBRA_DB.DELTA_WORK.MENU_ITEM_PRICE_DELTA_ACTION_VW A
+
+    WHERE BATCH_ID = :P_BATCH_ID;
+
+
+    -- 8. Preserve rejected records
+
+    MERGE INTO
+        ZEBRA_DB.DELTA_WORK.MENU_ITEM_PRICE_DELTA_QUARANTINE T
+
+    USING (
+
+        SELECT *
+
+        FROM
+            ZEBRA_DB.DELTA_WORK.MENU_ITEM_PRICE_DELTA_ACTION_SNAPSHOT
+
+        WHERE BATCH_ID = :P_BATCH_ID
+
+          AND PROCESSING_ACTION IN (
+
+              ''QUARANTINE_INVALID_ID'',
+              ''QUARANTINE_DUPLICATE'',
+              ''QUARANTINE_NEW'',
+              ''SOFT_INVALIDATE'',
+              ''INVALID_SOURCE_VERSION'',
+              ''VERSION_CONFLICT''
+
+          )
+
+    ) S
+
+    ON T.BATCH_ID = S.BATCH_ID
+
+    AND T.SOURCE_FILE_NAME = S.SOURCE_FILE_NAME
+
+    AND T.SOURCE_FILE_ROW_NUMBER =
+        S.SOURCE_FILE_ROW_NUMBER
+
+    WHEN NOT MATCHED THEN INSERT (
+
+        QUARANTINE_ID,
+        PRICE_ID,
+        MENU_ITEM_ID,
+        RAW_PRICE_AMOUNT,        PRICE_AMOUNT,
+        CURRENCY_CODE,
+        RAW_EFFECTIVE_FROM,        EFFECTIVE_FROM,
+        RAW_IS_CURRENT,        IS_CURRENT,
+
+        BATCH_ID,
+        SOURCE_VERSION,
+        SOURCE_FILE_NAME,
+        SOURCE_FILE_ROW_NUMBER,
+        SOURCE_RECORD_HASH,
+
+        ALL_ERRORS,
+        DQ_STATUS,
+        PROCESSING_ACTION,
+
+        QUARANTINED_AT,
+        RESOLUTION_STATUS
+
+    )
+
+    VALUES (
+
+        UUID_STRING(),
+
+        S.PRICE_ID,
+
+        S.MENU_ITEM_ID,
+
+        S.RAW_PRICE_AMOUNT,
+        S.PRICE_AMOUNT,
+
+        S.CURRENCY_CODE,
+
+        S.RAW_EFFECTIVE_FROM,
+        S.EFFECTIVE_FROM,
+
+        S.RAW_IS_CURRENT,
+        S.IS_CURRENT,
+
+        S.BATCH_ID,
+        S.SOURCE_VERSION,
+        S.SOURCE_FILE_NAME,
+        S.SOURCE_FILE_ROW_NUMBER,
+        S.SOURCE_RECORD_HASH,
+
+        CASE
+
+            WHEN S.PROCESSING_ACTION IN (
+                ''INVALID_SOURCE_VERSION'',
+                ''VERSION_CONFLICT''
+            )
+
+            THEN ARRAY_APPEND(
+                S.ALL_ERRORS,
+                S.PROCESSING_ACTION
+            )
+
+            ELSE S.ALL_ERRORS
+
+        END,
+
+        S.DQ_STATUS,
+        S.PROCESSING_ACTION,
+
+        CURRENT_TIMESTAMP(),
+        ''OPEN''
+
+    );
+
+
+    -- 9. Insert new and corrected menu item prices
+
+    INSERT INTO ZEBRA_DB.CURATED.MENU_ITEM_PRICES (
+
+        PRICE_ID,
+
+        MENU_ITEM_ID,
+
+        PRICE_AMOUNT,
+
+        CURRENCY_CODE,
+
+        EFFECTIVE_FROM,
+
+        IS_CURRENT,
+
+        CREATED_AT,
+        IS_VALID,
+        INVALIDATED_AT,
+        LAST_SOURCE_VERSION,
+        LAST_BATCH_ID,
+        UPDATED_AT
+
+    )
+
+    SELECT
+
+        S.PRICE_ID,
+
+        S.MENU_ITEM_ID,
+
+        S.PRICE_AMOUNT,
+
+        S.CURRENCY_CODE,
+
+        S.EFFECTIVE_FROM,
+
+        S.IS_CURRENT,
+
+        CURRENT_TIMESTAMP(),
+        TRUE,
+        NULL,
+        S.SOURCE_VERSION,
+        S.BATCH_ID,
+        CURRENT_TIMESTAMP()
+
+    FROM
+        ZEBRA_DB.DELTA_WORK.MENU_ITEM_PRICE_DELTA_ACTION_SNAPSHOT S
+
+    WHERE S.BATCH_ID = :P_BATCH_ID
+
+      AND S.PROCESSING_ACTION IN (
+          ''INSERT_NEW'',
+          ''INSERT_CORRECTED''
+      )
+
+      AND NOT EXISTS (
+
+          SELECT 1
+
+          FROM ZEBRA_DB.CURATED.MENU_ITEM_PRICES T
+
+          WHERE T.PRICE_ID = S.PRICE_ID
+
+      );
+
+    V_INSERTED := SQLROWCOUNT;
+
+
+    -- 10. Update existing menu item prices
+
+    MERGE INTO ZEBRA_DB.CURATED.MENU_ITEM_PRICES T
+
+    USING (
+
+        SELECT *
+
+        FROM
+            ZEBRA_DB.DELTA_WORK.MENU_ITEM_PRICE_DELTA_ACTION_SNAPSHOT
+
+        WHERE BATCH_ID = :P_BATCH_ID
+
+          AND PROCESSING_ACTION IN (
+
+              ''UPDATE_EXISTING'',
+              ''UNCHANGED'',
+              ''SOFT_INVALIDATE'',
+              ''REACTIVATE''
+
+          )
+
+    ) S
+
+    ON T.PRICE_ID = S.PRICE_ID
+
+    WHEN MATCHED
+
+        AND S.SOURCE_VERSION > T.LAST_SOURCE_VERSION
+
+        AND S.PROCESSING_ACTION = ''SOFT_INVALIDATE''
+
+    THEN UPDATE SET
+
+        T.IS_VALID = FALSE,
+
+        T.INVALIDATED_AT = COALESCE(
+            T.INVALIDATED_AT,
+            CURRENT_TIMESTAMP()
+        ),
+
+        T.LAST_SOURCE_VERSION = S.SOURCE_VERSION,
+        T.LAST_BATCH_ID = S.BATCH_ID,
+        T.UPDATED_AT = CURRENT_TIMESTAMP()
+
+
+    WHEN MATCHED
+
+        AND S.SOURCE_VERSION > T.LAST_SOURCE_VERSION
+
+        AND S.PROCESSING_ACTION IN (
+            ''UPDATE_EXISTING'',
+            ''REACTIVATE''
+        )
+
+    THEN UPDATE SET
+
+        T.MENU_ITEM_ID = S.MENU_ITEM_ID,
+        T.PRICE_AMOUNT = S.PRICE_AMOUNT,
+        T.CURRENCY_CODE = S.CURRENCY_CODE,
+        T.EFFECTIVE_FROM = S.EFFECTIVE_FROM,
+        T.IS_CURRENT = S.IS_CURRENT,
+
+        T.IS_VALID = TRUE,
+        T.INVALIDATED_AT = NULL,
+
+        T.LAST_SOURCE_VERSION = S.SOURCE_VERSION,
+        T.LAST_BATCH_ID = S.BATCH_ID,
+        T.UPDATED_AT = CURRENT_TIMESTAMP()
+
+
+    WHEN MATCHED
+
+        AND S.SOURCE_VERSION > T.LAST_SOURCE_VERSION
+
+        AND S.PROCESSING_ACTION = ''UNCHANGED''
+
+    THEN UPDATE SET
+
+        T.LAST_SOURCE_VERSION = S.SOURCE_VERSION,
+        T.LAST_BATCH_ID = S.BATCH_ID;
+
+    V_UPDATED := SQLROWCOUNT;
+
+
+    -- 11. Maintain processing state
+
+    MERGE INTO
+        ZEBRA_DB.DELTA_WORK.MENU_ITEM_PRICE_PROCESSING_STATE T
+
+    USING (
+
+        SELECT *
+
+        FROM
+            ZEBRA_DB.DELTA_WORK.MENU_ITEM_PRICE_DELTA_ACTION_SNAPSHOT
+
+        WHERE BATCH_ID = :P_BATCH_ID
+
+          AND PROCESSING_ACTION IN (
+
+              ''INSERT_NEW'',
+              ''INSERT_CORRECTED'',
+              ''UPDATE_EXISTING'',
+              ''UNCHANGED'',
+              ''SOFT_INVALIDATE'',
+              ''REACTIVATE'',
+              ''QUARANTINE_NEW''
+
+          )
+
+    ) S
+
+    ON T.PRICE_ID = S.PRICE_ID
+
+    WHEN MATCHED
+
+        AND S.SOURCE_VERSION > T.LAST_SEEN_SOURCE_VERSION
+
+    THEN UPDATE SET
+
+        T.LAST_SEEN_SOURCE_VERSION = S.SOURCE_VERSION,
+
+        T.LAST_SEEN_RECORD_HASH = S.SOURCE_RECORD_HASH,
+
+        T.LAST_SEEN_DQ_STATUS = S.DQ_STATUS,
+
+        T.LAST_SEEN_BATCH_ID = S.BATCH_ID,
+
+        T.LAST_VALID_SOURCE_VERSION = IFF(
+
+            S.DQ_STATUS = ''PASS'',
+
+            S.SOURCE_VERSION,
+
+            T.LAST_VALID_SOURCE_VERSION
+
+        ),
+
+        T.LAST_VALID_BATCH_ID = IFF(
+
+            S.DQ_STATUS = ''PASS'',
+
+            S.BATCH_ID,
+
+            T.LAST_VALID_BATCH_ID
+
+        ),
+
+        T.UPDATED_AT = CURRENT_TIMESTAMP()
+
+
+    WHEN NOT MATCHED THEN INSERT (
+
+        PRICE_ID,
+
+        LAST_SEEN_SOURCE_VERSION,
+        LAST_SEEN_RECORD_HASH,
+        LAST_SEEN_DQ_STATUS,
+        LAST_SEEN_BATCH_ID,
+
+        LAST_VALID_SOURCE_VERSION,
+        LAST_VALID_BATCH_ID,
+
+        UPDATED_AT
+
+    )
+
+    VALUES (
+
+        S.PRICE_ID,
+
+        S.SOURCE_VERSION,
+        S.SOURCE_RECORD_HASH,
+        S.DQ_STATUS,
+        S.BATCH_ID,
+
+        IFF(
+            S.DQ_STATUS = ''PASS'',
+            S.SOURCE_VERSION,
+            NULL
+        ),
+
+        IFF(
+            S.DQ_STATUS = ''PASS'',
+            S.BATCH_ID,
+            NULL
+        ),
+
+        CURRENT_TIMESTAMP()
+
+    );
+
+
+    -- 12. Resolve corrected quarantine records
+
+    UPDATE
+        ZEBRA_DB.DELTA_WORK.MENU_ITEM_PRICE_DELTA_QUARANTINE Q
+
+    SET
+
+        RESOLUTION_STATUS = ''RESOLVED'',
+
+        RESOLVED_AT = CURRENT_TIMESTAMP(),
+
+        RESOLVED_BATCH_ID = S.BATCH_ID,
+
+        RESOLVED_SOURCE_VERSION = S.SOURCE_VERSION
+
+    FROM
+        ZEBRA_DB.DELTA_WORK.MENU_ITEM_PRICE_DELTA_ACTION_SNAPSHOT S
+
+    INNER JOIN ZEBRA_DB.CURATED.MENU_ITEM_PRICES T
+
+        ON S.PRICE_ID = T.PRICE_ID
+
+    WHERE Q.PRICE_ID = S.PRICE_ID
+
+      AND S.BATCH_ID = :P_BATCH_ID
+
+      AND S.DQ_STATUS = ''PASS''
+
+      AND S.PROCESSING_ACTION IN (
+          ''INSERT_CORRECTED'',
+          ''REACTIVATE''
+      )
+
+      AND Q.RESOLUTION_STATUS = ''OPEN''
+
+      AND Q.PROCESSING_ACTION IN (
+          ''SOFT_INVALIDATE'',
+          ''QUARANTINE_NEW''
+      )
+
+      AND S.SOURCE_VERSION > Q.SOURCE_VERSION
+
+      AND T.IS_VALID = TRUE
+
+      AND T.LAST_SOURCE_VERSION = S.SOURCE_VERSION
+
+      AND T.LAST_BATCH_ID = S.BATCH_ID;
+
+    V_RESOLVED := SQLROWCOUNT;
+
+
+    -- Recheck actual post-DML state inside the transaction.
+    SELECT COUNT(*) INTO :V_PRICE_CONFLICTS
+    FROM (
+        SELECT MENU_ITEM_ID, CURRENCY_CODE
+        FROM ZEBRA_DB.CURATED.MENU_ITEM_PRICES
+        WHERE IS_VALID = TRUE AND IS_CURRENT = TRUE
+        GROUP BY MENU_ITEM_ID, CURRENCY_CODE
+        HAVING COUNT(*) > 1
+        UNION ALL
+        SELECT MENU_ITEM_ID, CURRENCY_CODE
+        FROM ZEBRA_DB.CURATED.MENU_ITEM_PRICES
+        WHERE IS_VALID = TRUE
+        GROUP BY MENU_ITEM_ID, CURRENCY_CODE, EFFECTIVE_FROM
+        HAVING COUNT(*) > 1
+    ) C;
+    IF (V_PRICE_CONFLICTS > 0) THEN
+        RAISE E_PRICE_CONFLICT;
+    END IF;
+
+    -- 13. Complete batch audit
+
+    UPDATE ZEBRA_DB.CONTROL.PIPELINE_BATCH_AUDIT
+
+    SET
+
+        BATCH_STATUS = ''SUCCESS'',
+
+        COMPLETED_AT = CURRENT_TIMESTAMP(),
+
+        INSERTED_RECORD_COUNT = :V_INSERTED,
+
+        UPDATED_RECORD_COUNT = :V_UPDATED,
+
+        RESOLVED_RECORD_COUNT = :V_RESOLVED,
+
+        ERROR_MESSAGE = NULL
+
+    WHERE BATCH_ID = :P_BATCH_ID;
+
+
+    -- 14. Commit all processing changes
+
+    COMMIT;
+
+    V_TRANSACTION_OPEN := FALSE;
+
+
+    RETURN
+
+        ''SUCCESS: Menu item price batch processed''
+
+        || '' | Batch: '' || P_BATCH_ID
+
+        || '' | Inserted: '' || V_INSERTED
+
+        || '' | Updated: '' || V_UPDATED
+
+        || '' | Resolved: '' || V_RESOLVED;
+
+
+EXCEPTION
+
+    WHEN OTHER THEN
+
+        V_ERROR_MESSAGE := SQLERRM;
+
+        IF (V_TRANSACTION_OPEN) THEN
+
+            ROLLBACK;
+
+            V_TRANSACTION_OPEN := FALSE;
+
+        END IF;
+
+
+        IF (V_AUDIT_STARTED) THEN
+
+            UPDATE ZEBRA_DB.CONTROL.PIPELINE_BATCH_AUDIT
+
+            SET
+
+                BATCH_STATUS = ''FAILED'',
+
+                COMPLETED_AT = CURRENT_TIMESTAMP(),
+
+                ERROR_MESSAGE = LEFT(:V_ERROR_MESSAGE, 1000)
+
+            WHERE BATCH_ID = :P_BATCH_ID;
+
+        END IF;
+
+        RAISE;
+
+END;
+
+
+';

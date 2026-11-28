@@ -1,0 +1,44 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AllowInboundObjectRead",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject",
+        "s3:GetObjectVersion"
+      ],
+      "Resource": [
+        "arn:aws:s3:::<BUCKET_NAME>/inbound/*"
+      ]
+    },
+    {
+      "Sid": "AllowInboundPrefixListing",
+      "Effect": "Allow",
+      "Action": [
+        "s3:ListBucket"
+      ],
+      "Resource": [
+        "arn:aws:s3:::<BUCKET_NAME>"
+      ],
+      "Condition": {
+        "StringLike": {
+          "s3:prefix": [
+            "inbound/",
+            "inbound/*"
+          ]
+        }
+      }
+    },
+    {
+      "Sid": "AllowBucketLocationRead",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetBucketLocation"
+      ],
+      "Resource": [
+        "arn:aws:s3:::<BUCKET_NAME>"
+      ]
+    }
+  ]
+}

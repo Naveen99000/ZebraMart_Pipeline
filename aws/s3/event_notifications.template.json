@@ -1,0 +1,109 @@
+{
+  "QueueConfigurations": [
+    {
+      "Id": "ZebraMartCustomersIngestion",
+      "QueueArn": "<CUSTOMERS_SQS_ARN>",
+      "Events": [
+        "s3:ObjectCreated:*"
+      ],
+      "Filter": {
+        "Key": {
+          "FilterRules": [
+            {
+              "Name": "prefix",
+              "Value": "inbound/customers_delta/"
+            },
+            {
+              "Name": "suffix",
+              "Value": ".csv"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "Id": "ZebraMartRestaurantsIngestion",
+      "QueueArn": "<RESTAURANTS_SQS_ARN>",
+      "Events": [
+        "s3:ObjectCreated:*"
+      ],
+      "Filter": {
+        "Key": {
+          "FilterRules": [
+            {
+              "Name": "prefix",
+              "Value": "inbound/restaurants_delta/"
+            },
+            {
+              "Name": "suffix",
+              "Value": ".csv"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "Id": "ZebraMartFoodCategoriesIngestion",
+      "QueueArn": "<FOOD_CATEGORIES_SQS_ARN>",
+      "Events": [
+        "s3:ObjectCreated:*"
+      ],
+      "Filter": {
+        "Key": {
+          "FilterRules": [
+            {
+              "Name": "prefix",
+              "Value": "inbound/food_categories_delta/"
+            },
+            {
+              "Name": "suffix",
+              "Value": ".csv"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "Id": "ZebraMartMenuItemsIngestion",
+      "QueueArn": "<MENU_ITEMS_SQS_ARN>",
+      "Events": [
+        "s3:ObjectCreated:*"
+      ],
+      "Filter": {
+        "Key": {
+          "FilterRules": [
+            {
+              "Name": "prefix",
+              "Value": "inbound/menu_items_delta/"
+            },
+            {
+              "Name": "suffix",
+              "Value": ".csv"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "Id": "ZebraMartMenuItemPricesIngestion",
+      "QueueArn": "<MENU_ITEM_PRICES_SQS_ARN>",
+      "Events": [
+        "s3:ObjectCreated:*"
+      ],
+      "Filter": {
+        "Key": {
+          "FilterRules": [
+            {
+              "Name": "prefix",
+              "Value": "inbound/menu_item_prices_delta/"
+            },
+            {
+              "Name": "suffix",
+              "Value": ".csv"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

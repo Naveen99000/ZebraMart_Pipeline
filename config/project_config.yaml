@@ -1,0 +1,28 @@
+
+project:
+  name: ZebraMart
+  environment: dev
+  version: "1.0"
+
+snowflake:
+  database: ZEBRA_DB
+  warehouse: ZEBRA_WH
+  schema: RAW
+  timezone: UTC
+
+ingestion:
+  channel: INTERNAL_REST
+  stage: ZEBRA_DB.RAW.SNOWPIPE_STAGE
+  file_format: ZEBRA_DB.RAW.ZEBRA_CSV_FORMAT
+  auto_compress: false
+  overwrite: false
+  poll_interval_seconds: 5
+  timeout_seconds: 300
+
+processing:
+  promotion_procedure: ZEBRA_DB.RAW.PROMOTE_ENTITY_SNOWPIPE_FILE
+  orchestration_procedure: ZEBRA_DB.ORCHESTRATION.PROCESS_PENDING_BATCHES
+  max_batches: 10
+
+aws:
+  enabled: false

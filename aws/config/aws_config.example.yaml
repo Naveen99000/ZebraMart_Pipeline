@@ -1,0 +1,52 @@
+project:
+  name: ZebraMart
+  environment: dev
+
+aws:
+  enabled: false
+  region: us-west-2
+  account_id: ""
+  bucket_name: ""
+  inbound_prefix: inbound/
+  manifest_prefix: manifests/
+  archive_prefix: archive/
+  rejected_prefix: rejected/
+
+iam:
+  role_name: ZebraMartSnowflakeStorageRole
+  role_arn: ""
+  policy_name: ZebraMartSnowflakeS3ReadPolicy
+
+snowflake:
+  database: ZEBRA_DB
+  schema: RAW
+  storage_integration: ZEBRAMART_S3_INTEGRATION
+  external_stage: ZEBRAMART_S3_STAGE
+  ingestion_channel: AWS_S3
+  auto_ingest: true
+
+entities:
+  CUSTOMERS:
+    prefix: inbound/customers_delta/
+    pipe: CUSTOMERS_S3_SNOWPIPE
+    landing_table: CUSTOMERS_S3_LANDING
+
+  RESTAURANTS:
+    prefix: inbound/restaurants_delta/
+    pipe: RESTAURANTS_S3_SNOWPIPE
+    landing_table: RESTAURANTS_S3_LANDING
+
+  FOOD_CATEGORIES:
+    prefix: inbound/food_categories_delta/
+    pipe: FOOD_CATEGORIES_S3_SNOWPIPE
+    landing_table: FOOD_CATEGORIES_S3_LANDING
+
+  MENU_ITEMS:
+    prefix: inbound/menu_items_delta/
+    pipe: MENU_ITEMS_S3_SNOWPIPE
+    landing_table: MENU_ITEMS_S3_LANDING
+
+  MENU_ITEM_PRICES:
+    prefix: inbound/menu_item_prices_delta/
+    pipe: MENU_ITEM_PRICES_S3_SNOWPIPE
+    landing_table: MENU_ITEM_PRICES_S3_LANDING
